@@ -1,0 +1,8 @@
+[environments.development]
+store = "qac8a0-uk.myshopify.com"
+theme = "198079217830"
+
+[environments.production]
+store = "qac8a0-uk.myshopify.com"
+theme = "197990645926"
+
