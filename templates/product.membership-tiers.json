@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "main": {
+      "type": "ec-product-membership",
+      "blocks": {
+        "details": {
+          "type": "accordion",
+          "settings": { "heading": "Membership details", "content": "", "open": false }
+        },
+        "questions": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Questions about joining?",
+            "content": "<p>Have a question about memberships? Reach out to the Experience Circuit team and we'll be happy to help.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": ["details", "questions"],
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "Experience Circuit Memberships",
+        "media_caption": "Membership artwork for illustration.",
+        "benefits_heading": "Your membership includes",
+        "button_label": "Join [title]",
+        "sold_out_label": "Sold out",
+        "compare_label": "Compare memberships",
+        "compare_anchor": "compare"
+      }
+    },
+    "link_bar": {
+      "type": "ec-link-bar",
+      "blocks": {
+        "checkered_club": { "type": "link", "settings": { "label": "Checkered Club" } },
+        "winners_circle": { "type": "link", "settings": { "label": "Winner's Circle" } }
+      },
+      "block_order": ["checkered_club", "winners_circle"],
+      "settings": {
+        "heading": "Find your place in the circuit",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
+      }
+    }
+  },
+  "order": ["main", "link_bar"]
+}

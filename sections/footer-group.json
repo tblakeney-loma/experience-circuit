@@ -141,7 +141,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 30,
         "padding-block-end": 30
-      }
+      },
+      "disabled": true
     },
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",
@@ -189,11 +190,23 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 20,
         "padding-block-end": 48
+      },
+      "disabled": true
+    },
+    "ec_footer": {
+      "type": "ec-footer",
+      "settings": {
+        "logo_width": 180,
+        "menu": "main-menu",
+        "copyright": "Experience Circuit. All rights reserved.",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
       }
     }
   },
   "order": [
     "footer_m9NzUG",
-    "footer_utilities_jLGE8U"
+    "footer_utilities_jLGE8U",
+    "ec_footer"
   ]
 }

@@ -1,0 +1,149 @@
+{%- liquid
+  assign plan_count = 0
+  for i in (1..5)
+    assign name_key = 'plan_' | append: i | append: '_name'
+    if section.settings[name_key] != blank
+      assign plan_count = i
+    endif
+  endfor
+-%}
+
+<section
+  id="{{ section.settings.anchor_id | default: 'compare' }}"
+  class="ec-section ec-compare"
+  aria-labelledby="EcCompareHeading-{{ section.id }}"
+>
+  {%- if section.settings.background_image != blank -%}
+    <div class="ec-bg-media ec-compare__bg">
+      {{ section.settings.background_image | image_url: width: 2000 | image_tag: loading: 'lazy', alt: '', sizes: '100vw' }}
+    </div>
+  {%- elsif section.settings.show_flag -%}
+    <div class="ec-membership__flag" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="ec-container">
+    <header class="ec-compare__header">
+      <h2 id="EcCompareHeading-{{ section.id }}" class="ec-display ec-compare__heading">
+        {{ section.settings.heading }}
+        {% if section.settings.heading_accent != blank %}
+          <span class="ec-accent">{{ section.settings.heading_accent }}</span>
+        {% endif %}
+      </h2>
+      {%- if section.settings.subtext != blank -%}
+        <p class="ec-compare__subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="ec-compare__scroll" tabindex="0" role="region" aria-labelledby="EcCompareHeading-{{ section.id }}">
+      <table class="ec-compare__table">
+        <thead>
+          <tr>
+            <th scope="col" class="ec-compare__benefit-col">{{ section.settings.benefit_label }}</th>
+            {%- for i in (1..plan_count) -%}
+              {%- liquid
+                assign name_key = 'plan_' | append: i | append: '_name'
+                assign price_key = 'plan_' | append: i | append: '_price'
+                assign hl_key = 'plan_' | append: i | append: '_highlight'
+              -%}
+              <th scope="col" class="{% if section.settings[hl_key] %}ec-compare__plan--highlight{% endif %}">
+                <span class="ec-compare__plan-name">{{ section.settings[name_key] | newline_to_br }}</span>
+                {%- if section.settings[price_key] != blank -%}
+                  <span class="ec-compare__plan-price">{{ section.settings[price_key] }}</span>
+                {%- endif -%}
+              </th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.benefit }}</th>
+              {%- for i in (1..plan_count) -%}
+                {%- liquid
+                  assign value_key = 'value_' | append: i
+                  assign value = block.settings[value_key] | strip
+                  assign value_lower = value | downcase
+                -%}
+                <td>
+                  {%- if value_lower == 'yes' or value_lower == 'y' or value_lower == 'true' or value == '✓' -%}
+                    <svg class="ec-compare__check" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="visually-hidden">Included</span>
+                  {%- elsif value == blank or value == '-' or value == '—' or value_lower == 'no' -%}
+                    <span class="ec-compare__dash" aria-hidden="true">—</span>
+                    <span class="visually-hidden">Not included</span>
+                  {%- else -%}
+                    {{ value }}
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="ec-compare__footnote">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Comparison table",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (white)", "default": "Your membership." },
+    { "type": "text", "id": "heading_accent", "label": "Heading (red)", "default": "At a glance." },
+    { "type": "text", "id": "subtext", "label": "Text", "default": "Compare what's included with each Experience Circuit membership." },
+    { "type": "text", "id": "benefit_label", "label": "First column label", "default": "Benefit" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Review each membership for full details." },
+    { "type": "text", "id": "anchor_id", "label": "Section ID", "info": "Used by 'Compare benefits' links.", "default": "compare" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "checkbox", "id": "show_flag", "label": "Show checkered flag pattern", "info": "Used when no background image is set.", "default": true },
+    { "type": "header", "content": "Plan 1" },
+    { "type": "textarea", "id": "plan_1_name", "label": "Name", "default": "Standard" },
+    { "type": "text", "id": "plan_1_price", "label": "Price", "default": "$100" },
+    { "type": "checkbox", "id": "plan_1_highlight", "label": "Highlight in red", "default": false },
+    { "type": "header", "content": "Plan 2" },
+    { "type": "textarea", "id": "plan_2_name", "label": "Name", "default": "Premium" },
+    { "type": "text", "id": "plan_2_price", "label": "Price", "default": "$250" },
+    { "type": "checkbox", "id": "plan_2_highlight", "label": "Highlight in red", "default": false },
+    { "type": "header", "content": "Plan 3" },
+    { "type": "textarea", "id": "plan_3_name", "label": "Name" },
+    { "type": "text", "id": "plan_3_price", "label": "Price" },
+    { "type": "checkbox", "id": "plan_3_highlight", "label": "Highlight in red", "default": true },
+    { "type": "header", "content": "Plan 4" },
+    { "type": "textarea", "id": "plan_4_name", "label": "Name" },
+    { "type": "text", "id": "plan_4_price", "label": "Price" },
+    { "type": "checkbox", "id": "plan_4_highlight", "label": "Highlight in red", "default": true },
+    { "type": "header", "content": "Plan 5" },
+    { "type": "textarea", "id": "plan_5_name", "label": "Name", "info": "Leave blank to hide this column." },
+    { "type": "text", "id": "plan_5_price", "label": "Price" },
+    { "type": "checkbox", "id": "plan_5_highlight", "label": "Highlight in red", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Benefit row",
+      "settings": [
+        { "type": "text", "id": "benefit", "label": "Benefit", "default": "Benefit" },
+        { "type": "paragraph", "content": "Enter \"yes\" for a checkmark, leave blank for a dash, or type any text." },
+        { "type": "text", "id": "value_1", "label": "Plan 1" },
+        { "type": "text", "id": "value_2", "label": "Plan 2" },
+        { "type": "text", "id": "value_3", "label": "Plan 3" },
+        { "type": "text", "id": "value_4", "label": "Plan 4" },
+        { "type": "text", "id": "value_5", "label": "Plan 5" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EC Comparison table",
+      "blocks": [
+        { "type": "row", "settings": { "benefit": "Wall recognition", "value_1": "yes", "value_2": "yes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

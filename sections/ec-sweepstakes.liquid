@@ -1,0 +1,105 @@
+<section class="ec-section ec-sweeps" aria-labelledby="EcSweepsHeading-{{ section.id }}">
+  <div class="ec-container ec-sweeps__grid">
+    <div class="ec-sweeps__intro">
+      <div class="ec-sweeps__icon" aria-hidden="true">
+        {%- if section.settings.icon_image != blank -%}
+          {{ section.settings.icon_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+        {%- else -%}
+          {%- render 'ec-icon', icon: 'flag' -%}
+        {%- endif -%}
+      </div>
+      <div class="ec-sweeps__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 id="EcSweepsHeading-{{ section.id }}" class="ec-display ec-sweeps__heading">
+          {{ section.settings.heading }}
+          {% if section.settings.heading_accent != blank %}
+            <span class="ec-accent">{{ section.settings.heading_accent }}</span>
+          {% endif %}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <p class="ec-sweeps__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="ec-sweeps__form-wrap">
+      {%- assign form_id = 'EcSweepsForm-' | append: section.id -%}
+      {%- form 'customer', id: form_id, class: 'ec-sweeps__form' -%}
+        <input type="hidden" name="contact[tags]" value="{{ section.settings.customer_tags }}">
+
+        {%- if form.posted_successfully? -%}
+          <p class="ec-sweeps__message ec-sweeps__message--success" role="status" tabindex="-1" autofocus>
+            {{ section.settings.success_message }}
+          </p>
+        {%- else -%}
+          {%- if form.errors -%}
+            <p class="ec-sweeps__message ec-sweeps__message--error" role="alert">
+              {{ form.errors | default_errors }}
+            </p>
+          {%- endif -%}
+
+          <div class="ec-sweeps__row">
+            <label for="EcSweepsEmail-{{ section.id }}" class="visually-hidden">Email address</label>
+            <input
+              id="EcSweepsEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              placeholder="Email address"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              {% if form.errors %}aria-invalid="true"{% endif %}
+            >
+            <button type="submit" class="ec-btn ec-btn--primary">{{ section.settings.button_label }}</button>
+          </div>
+
+          <label class="ec-sweeps__consent">
+            <input type="checkbox" required>
+            <span>
+              {{ section.settings.consent_text }}
+              {%- if section.settings.rules_link != blank %}
+                <a href="{{ section.settings.rules_link }}">{{ section.settings.rules_label }}</a>
+              {%- endif -%}
+            </span>
+          </label>
+
+          {%- if section.settings.fine_print != blank -%}
+            <p class="ec-sweeps__fine-print">{{ section.settings.fine_print }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Sweepstakes signup",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "icon_image", "label": "Icon image", "info": "Defaults to a checkered flag." },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Free sweepstakes" },
+    { "type": "text", "id": "heading", "label": "Heading (dark)", "default": "Start with a" },
+    { "type": "text", "id": "heading_accent", "label": "Heading (red)", "default": "free entry." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Enter the free sweepstakes and stay connected with Experience Circuit." },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Enter free" },
+    { "type": "text", "id": "consent_text", "label": "Consent checkbox text", "default": "I agree to the sweepstakes rules." },
+    { "type": "text", "id": "rules_label", "label": "Rules link label", "default": "View official rules." },
+    { "type": "url", "id": "rules_link", "label": "Official rules link" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "No purchase necessary. See official rules." },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "You're entered! Watch your inbox for sweepstakes updates." },
+    {
+      "type": "text",
+      "id": "customer_tags",
+      "label": "Customer tags",
+      "info": "Added to the customer record in Shopify admin, comma-separated.",
+      "default": "sweepstakes"
+    }
+  ],
+  "presets": [{ "name": "EC Sweepstakes signup" }]
+}
+{% endschema %}

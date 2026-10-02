@@ -1,285 +1,126 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+    "ec_hero": {
+      "type": "ec-hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "overlay_opacity": 75,
+        "min_height": 560,
+        "heading": "More than\na race.",
+        "heading_accent": "A higher\ngear.",
+        "text": "Exclusive access. Unforgettable experiences.\nA community built for what drives you.",
+        "button_label": "Join the Circuit",
+        "button_link": "#membership",
+        "tagline": "Fans.\nTeams.\nExperiences.\nAll together."
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "ec_partners": {
+      "type": "ec-partners",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "partner_garage66": { "type": "partner", "settings": { "name": "Garage 66", "logo_width": 180 } },
+        "partner_alphaprime": { "type": "partner", "settings": { "name": "Alpha Prime Racing", "logo_width": 130 } },
+        "partner_thorsport": { "type": "partner", "settings": { "name": "ThorSport Racing", "logo_width": 150 } }
+      },
+      "block_order": ["partner_garage66", "partner_alphaprime", "partner_thorsport"],
+      "settings": {
+        "eyebrow": "Proud partners",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
+      }
+    },
+    "ec_membership": {
+      "type": "ec-membership",
+      "blocks": {
+        "tier_free": {
+          "type": "tier",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "title": "Free",
+            "icon": "ticket",
+            "features": "Sweepstakes entry\n(per NASCAR rules)\nInvited to public events",
+            "price": "$0",
+            "button_label": "Join free",
+            "featured": false
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "tier_standard": {
+          "type": "tier",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "title": "Standard",
+            "icon": "people",
+            "features": "Wall recognition\nOne weekend of semi-private events\nDriver merch",
+            "price": "$100",
+            "button_label": "Join standard",
+            "featured": false
+          }
+        },
+        "tier_premium": {
+          "type": "tier",
+          "settings": {
+            "title": "Premium",
+            "icon": "jacket",
+            "features": "All Standard benefits\nPlus a club jacket",
+            "price": "$250",
+            "button_label": "Join premium",
+            "featured": false
+          }
+        },
+        "tier_thorsport": {
+          "type": "tier",
+          "settings": {
+            "title": "Founders Club\nThorSport",
+            "icon": "flag",
+            "features": "One weekend of exclusive private events\nOpportunity to sign the Experience Car\nInvited to all semi-private events all season",
+            "price": "$500",
+            "button_label": "Join ThorSport",
+            "featured": true
+          }
+        },
+        "tier_garage66": {
+          "type": "tier",
+          "settings": {
+            "title": "Founders Club\nGarage 66",
+            "icon": "flag",
+            "features": "One weekend of exclusive private events\nOpportunity to sign the Experience Car\nInvited to all semi-private events all season",
+            "price": "$1,000",
+            "button_label": "Join Garage 66",
+            "featured": true
+          }
         }
       },
-      "name": "t:names.product_list",
+      "block_order": ["tier_free", "tier_standard", "tier_premium", "tier_thorsport", "tier_garage66"],
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "eyebrow": "Circuit Club Membership",
+        "heading": "Five ways to",
+        "heading_accent": "go further",
+        "subtext": "Different levels. A deeper connection. Find the membership that's right for you.",
+        "background_opacity": 35,
+        "show_flag": true
+      }
+    },
+    "ec_checkered_club": {
+      "type": "ec-image-text",
+      "settings": {
+        "eyebrow": "Circuit Club",
+        "heading": "Checkered Club",
+        "subheading": "Your home team.\nEven when you're away.",
+        "lead": "The local fan community within Circuit Club.",
+        "body": "<p>Connect with fellow members beyond race weekend through local gatherings, watch parties and community experiences — bringing the energy of Experience Circuit closer to home.</p>",
+        "button_label": "Discover Checkered Club",
+        "script_text": "Same\nPassion.\nMore\nTogether.",
+        "image_position": "right",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
+      }
+    },
+    "ec_cta": {
+      "type": "ec-cta-banner",
+      "settings": {
+        "overlay_opacity": 60,
+        "eyebrow": "Be part of something bigger",
+        "text": "Join a growing community of fans, get exclusive access and make memories that go beyond race day.",
+        "button_label": "Join the Circuit",
+        "button_link": "#membership"
       }
     }
   },
-  "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
-  ]
+  "order": ["ec_hero", "ec_partners", "ec_membership", "ec_checkered_club", "ec_cta"]
 }

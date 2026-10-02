@@ -1,0 +1,257 @@
+{%- comment -%}
+  Main product section for membership products (template: product.membership-tiers).
+  - Intro text: metafield custom.intro, else the description text before its first bullet list
+  - Benefits:   see snippets/ec-product-benefits.liquid
+{%- endcomment -%}
+{%- liquid
+  assign parent = collection | default: section.settings.collection
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign intro = product.metafields.custom.intro.value
+  if intro == blank
+    assign intro = product.description | split: '<ul' | first | split: '<ol' | first | strip_html | strip
+  endif
+
+  assign button_label = section.settings.button_label | replace: '[title]', product.title
+  assign media_count = product.media.size
+  assign main_image_id = 'EcMainImage-' | append: section.id
+-%}
+
+<section class="ec-section ec-pdp" aria-labelledby="EcProductTitle-{{ section.id }}">
+  <div class="ec-container">
+    {%- if section.settings.show_breadcrumbs -%}
+      <nav class="ec-breadcrumbs ec-pdp__breadcrumbs" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          {%- if parent -%}
+            <li><a href="{{ parent.url }}">{{ parent.title }}</a></li>
+          {%- endif -%}
+          <li><a href="{{ product.url }}" aria-current="page">{{ product.title }}</a></li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="ec-pdp__grid">
+      <div class="ec-pdp__gallery">
+        <div class="ec-pdp__main-media">
+          {%- if product.featured_media -%}
+            {{
+              product.featured_media
+              | image_url: width: 1600
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                widths: '600, 900, 1200, 1600',
+                sizes: '(min-width: 990px) 55vw, 100vw',
+                alt: product.featured_media.alt,
+                id: main_image_id
+            }}
+          {%- else -%}
+            {{ 'product-apparel-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        {%- if media_count > 1 -%}
+          <ul class="ec-pdp__thumbs" role="list">
+            {%- for media in product.media -%}
+              {%- if media.media_type == 'image' -%}
+                <li>
+                  <button
+                    type="button"
+                    class="ec-pdp__thumb"
+                    data-src="{{ media | image_url: width: 1600 }}"
+                    data-alt="{{ media.alt | escape }}"
+                    aria-label="Show image {{ forloop.index }}"
+                    {% if forloop.first %}aria-current="true"{% endif %}
+                  >
+                    {{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+                  </button>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.media_caption != blank -%}
+          <p class="ec-pdp__caption">{{ section.settings.media_caption }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="ec-pdp__info">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        <h1 id="EcProductTitle-{{ section.id }}" class="ec-display ec-pdp__title">{{ product.title }}</h1>
+
+        <p class="ec-pdp__price" id="EcPrice-{{ section.id }}">
+          {{ current_variant.price | money_without_trailing_zeros }}
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s class="ec-pdp__compare-price">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</s>
+          {%- endif -%}
+        </p>
+
+        {%- if intro != blank -%}
+          <p class="ec-pdp__intro">{{ intro }}</p>
+        {%- endif -%}
+
+        {%- capture benefits_markup -%}
+          {%- render 'ec-product-benefits', product: product, class: 'ec-plan__benefits ec-pdp__benefits' -%}
+        {%- endcapture -%}
+        {%- if benefits_markup != blank -%}
+          {%- if section.settings.benefits_heading != blank -%}
+            <h2 class="ec-eyebrow ec-pdp__benefits-heading">{{ section.settings.benefits_heading }}</h2>
+          {%- endif -%}
+          {{ benefits_markup }}
+        {%- endif -%}
+
+        {%- assign form_id = 'EcProductForm-' | append: section.id -%}
+        {%- form 'product', product, id: form_id, class: 'ec-pdp__form' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {%- else -%}
+            <label class="ec-pdp__variant-label" for="EcVariant-{{ section.id }}">
+              {{ product.options | join: ' / ' }}
+            </label>
+            <select id="EcVariant-{{ section.id }}" name="id" class="ec-pdp__variant-select">
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  data-price="{{ variant.price | money_without_trailing_zeros }}"
+                  {% if variant == current_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }}{% unless variant.available %} — Sold out{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          <input type="hidden" name="quantity" value="1">
+
+          <button
+            type="submit"
+            name="add"
+            class="ec-btn ec-btn--primary ec-pdp__submit"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {%- if current_variant.available -%}
+              {{ button_label }}
+            {%- else -%}
+              {{ section.settings.sold_out_label }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+
+        {%- if section.settings.compare_label != blank and parent -%}
+          <a class="ec-pdp__compare" href="{{ parent.url }}#{{ section.settings.compare_anchor }}">
+            {{ section.settings.compare_label }}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="ec-pdp__accordions">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign content = block.settings.content
+                if content == blank and block.settings.page != blank
+                  assign content = block.settings.page.content
+                endif
+                if content == blank and request.design_mode == false
+                  continue
+                endif
+              -%}
+              <details class="ec-accordion" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
+                <summary>
+                  {{ block.settings.heading }}
+                  <span class="ec-accordion__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="ec-accordion__content">
+                  {{ content }}
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+
+    const main = root.querySelector('#EcMainImage-{{ section.id }}');
+    root.querySelectorAll('.ec-pdp__thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        if (!main) return;
+        main.removeAttribute('srcset');
+        main.src = thumb.dataset.src;
+        main.alt = thumb.dataset.alt;
+        root.querySelectorAll('.ec-pdp__thumb').forEach((t) => t.removeAttribute('aria-current'));
+        thumb.setAttribute('aria-current', 'true');
+      });
+    });
+
+    const select = root.querySelector('#EcVariant-{{ section.id }}');
+    const price = root.querySelector('#EcPrice-{{ section.id }}');
+    if (select && price) {
+      select.addEventListener('change', () => {
+        price.textContent = select.selectedOptions[0].dataset.price;
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EC Membership product",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Memberships collection",
+      "info": "Used for the breadcrumb and 'Compare memberships' link when a visitor didn't arrive from a collection."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Label above title", "default": "Experience Circuit Memberships" },
+    { "type": "text", "id": "media_caption", "label": "Image caption", "default": "Membership artwork for illustration." },
+    { "type": "text", "id": "benefits_heading", "label": "Benefits heading", "default": "Your membership includes" },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "info": "[title] is replaced with the product title.",
+      "default": "Join [title]"
+    },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
+    { "type": "text", "id": "compare_label", "label": "Compare link label", "info": "Leave blank to hide.", "default": "Compare memberships" },
+    { "type": "text", "id": "compare_anchor", "label": "Compare link target ID", "info": "Matches the comparison table's section ID on the collection page.", "default": "compare" }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Membership details" },
+        { "type": "richtext", "id": "content", "label": "Content", "info": "Can be connected to a product metafield." },
+        { "type": "page", "id": "page", "label": "Or show a page's content", "info": "Used when Content is empty." },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EC Membership product",
+      "blocks": [
+        { "type": "accordion", "settings": { "heading": "Membership details" } },
+        { "type": "accordion", "settings": { "heading": "Questions about joining?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

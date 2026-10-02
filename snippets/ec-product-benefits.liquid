@@ -1,0 +1,34 @@
+{%- comment -%}
+  Renders a membership product's benefits as a red-check list.
+  Source: metafield custom.benefits (list of single line text); falls back to <li> items in the description.
+
+  Accepts:
+    product {Object} - the product
+    class   {String} - list class
+    limit   {Number} - max items (optional, default 20)
+{%- endcomment -%}
+{%- liquid
+  assign max_items = limit | default: 20
+  assign benefits = product.metafields.custom.benefits.value
+  if benefits == blank and product.description contains '<li'
+    assign benefits = ''
+    assign parts = product.description | split: '<li'
+    for part in parts offset: 1
+      assign item = part | split: '</li>' | first | prepend: '<li' | strip_html | strip
+      if item != blank
+        assign benefits = benefits | append: item | append: '||'
+      endif
+    endfor
+    assign benefits = benefits | split: '||'
+  endif
+-%}
+{%- if benefits != blank -%}
+  <ul class="{{ class }}" role="list">
+    {%- for benefit in benefits limit: max_items -%}
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {{ benefit }}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

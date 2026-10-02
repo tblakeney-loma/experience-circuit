@@ -1,0 +1,59 @@
+<section
+  class="ec-section ec-cta"
+  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="ec-bg-media">
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', alt: '', sizes: '100vw', widths: '750, 1200, 1800, 2400'
+      }}
+    </div>
+    <div class="ec-cta__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="ec-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <h2 class="ec-eyebrow">{{ section.settings.eyebrow }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="ec-cta__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="ec-btn ec-btn--primary" href="{{ section.settings.button_link | default: '#' }}">
+        {{- section.settings.button_label -}}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Call to action",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image darkness",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Be part of something bigger" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Join a growing community of fans, get exclusive access and make memories that go beyond race day."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the Circuit" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "EC Call to action" }]
+}
+{% endschema %}

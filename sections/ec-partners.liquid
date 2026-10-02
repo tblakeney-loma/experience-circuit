@@ -1,0 +1,63 @@
+<section
+  class="ec-section ec-partners"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="ec-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <h2 class="ec-eyebrow">{{ section.settings.eyebrow }}</h2>
+    {%- endif -%}
+
+    <ul class="ec-partners__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ec-partners__item" style="--ec-logo-width: {{ block.settings.logo_width }}px;" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+          {%- if block.settings.logo != blank -%}
+            {{
+              block.settings.logo
+              | image_url: width: 600
+              | image_tag: loading: 'lazy', alt: block.settings.name, widths: '200, 400, 600', sizes: '220px'
+            }}
+          {%- else -%}
+            <span class="ec-partners__name">{{ block.settings.name }}</span>
+          {%- endif -%}
+          {%- if block.settings.link != blank -%}</a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Partners",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Proud partners" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0c" }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Partner name", "info": "Used as alt text, and shown when no logo is set.", "default": "Partner" },
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "range", "id": "logo_width", "label": "Logo max width", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 180 },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "EC Partners",
+      "blocks": [
+        { "type": "partner", "settings": { "name": "Garage 66" } },
+        { "type": "partner", "settings": { "name": "Alpha Prime Racing" } },
+        { "type": "partner", "settings": { "name": "ThorSport Racing" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

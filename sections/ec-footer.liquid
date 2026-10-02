@@ -1,0 +1,104 @@
+{%- liquid
+  assign logo = section.settings.logo | default: settings.logo
+  assign socials = 'instagram,facebook,twitter,youtube,tiktok' | split: ','
+  assign logo_style = 'max-width: ' | append: section.settings.logo_width | append: 'px'
+  assign social_labels = 'Instagram,Facebook,X,YouTube,TikTok' | split: ','
+-%}
+
+<div
+  class="ec-section ec-footer"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="ec-container">
+    <div class="ec-footer__top">
+      <a class="ec-footer__logo" href="{{ routes.root_url }}">
+        {%- if logo != blank -%}
+          {{
+            logo
+            | image_url: width: 600
+            | image_tag:
+              loading: 'lazy',
+              alt: shop.name,
+              widths: '200, 400, 600',
+              sizes: '220px',
+              style: logo_style
+          }}
+        {%- else -%}
+          <span class="ec-display">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      {%- if section.settings.menu != blank -%}
+        <nav class="ec-footer__nav" aria-label="{{ section.settings.menu.title | escape }}">
+          <ul role="list">
+            {%- for link in section.settings.menu.links -%}
+              <li>
+                <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <ul class="ec-footer__social" role="list">
+        {%- for platform in socials -%}
+          {%- assign key = platform | append: '_url' -%}
+          {%- if section.settings[key] != blank -%}
+            <li>
+              <a href="{{ section.settings[key] }}" target="_blank" rel="noopener">
+                <span class="visually-hidden">{{ social_labels[forloop.index0] }}</span>
+                {%- render 'icon', icon: platform -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="ec-footer__bottom">
+      <p class="ec-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ section.settings.copyright | default: shop.name }}
+      </p>
+
+      {%- if section.settings.legal_menu != blank -%}
+        <ul class="ec-footer__legal" role="list">
+          {%- for link in section.settings.legal_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "EC Footer",
+  "tag": "div",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo",
+      "info": "Use the dark version for a light background. Falls back to the store logo."
+    },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 100, "max": 320, "step": 10, "unit": "px", "default": 180 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Social links" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook" },
+    { "type": "url", "id": "twitter_url", "label": "X" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok" },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "info": "Shown after © and the current year.", "default": "Experience Circuit. All rights reserved." },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu", "info": "e.g. Privacy, Terms, Contact" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0c" }
+  ],
+  "presets": [{ "name": "EC Footer" }]
+}
+{% endschema %}

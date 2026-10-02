@@ -137,6 +137,22 @@
     render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style
   endcapture
 
+  # Experience Circuit: CTA button placed just before search in the right column
+  if section.settings.ec_cta_label != blank
+    assign ec_cta_href = section.settings.ec_cta_link
+    if ec_cta_href == blank
+      assign ec_cta_href = routes.root_url | append: '#membership'
+    endif
+    capture ec_cta
+      echo '<a class="ec-btn ec-btn--primary ec-header-cta" href="'
+      echo ec_cta_href
+      echo '">'
+      echo section.settings.ec_cta_label | escape
+      echo '</a>'
+    endcapture
+    assign search = ec_cta | append: search
+  endif
+
   # Skip drawer search under specific conditions:
   # Always render if search_row is bottom
   # Don't render when shop.customer_accounts_enabled is false and search_position is left and search_style is not none
@@ -1312,6 +1328,22 @@
         }
       ],
       "default": "top"
+    },
+    {
+      "type": "header",
+      "content": "Call to action button"
+    },
+    {
+      "type": "text",
+      "id": "ec_cta_label",
+      "label": "Button label",
+      "info": "Shown to the left of search. Leave blank to hide.",
+      "default": "Join the Circuit"
+    },
+    {
+      "type": "url",
+      "id": "ec_cta_link",
+      "label": "Button link"
     },
     {
       "type": "header",

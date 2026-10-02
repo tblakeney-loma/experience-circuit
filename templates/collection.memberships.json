@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ec-hero",
+      "settings": {
+        "overlay_opacity": 75,
+        "min_height": 380,
+        "show_breadcrumbs": true,
+        "eyebrow": "Experience Club",
+        "heading": "Find your",
+        "heading_accent": "higher gear.",
+        "text": "Choose your membership. Get closer to the teams,\nthe racing, and the moments that matter.",
+        "button_label": "",
+        "tagline": ""
+      }
+    },
+    "partners": {
+      "type": "ec-partners",
+      "blocks": {
+        "partner_garage66": { "type": "partner", "settings": { "name": "Garage 66", "logo_width": 180 } },
+        "partner_alphaprime": { "type": "partner", "settings": { "name": "Alpha Prime Racing", "logo_width": 130 } },
+        "partner_thorsport": { "type": "partner", "settings": { "name": "ThorSport Racing", "logo_width": 150 } }
+      },
+      "block_order": ["partner_garage66", "partner_alphaprime", "partner_thorsport"],
+      "settings": {
+        "eyebrow": "Three teams. One circuit.",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
+      }
+    },
+    "grid": {
+      "type": "ec-membership-grid",
+      "settings": {
+        "heading": "Choose your membership",
+        "subheading": "Compare four ways to join the circuit.",
+        "show_count": true,
+        "show_sort": true,
+        "products_per_page": 12,
+        "max_benefits": 6,
+        "button_label": "View membership",
+        "compare_label": "Compare benefits",
+        "compare_anchor": "compare"
+      }
+    },
+    "compare": {
+      "type": "ec-compare-table",
+      "blocks": {
+        "row_wall": { "type": "row", "settings": { "benefit": "Wall recognition", "value_1": "yes", "value_2": "yes", "value_3": "", "value_4": "" } },
+        "row_merch": { "type": "row", "settings": { "benefit": "Driver merch", "value_1": "yes", "value_2": "yes", "value_3": "", "value_4": "" } },
+        "row_jacket": { "type": "row", "settings": { "benefit": "Club jacket", "value_1": "", "value_2": "yes", "value_3": "", "value_4": "" } },
+        "row_semi": { "type": "row", "settings": { "benefit": "Semi-private events", "value_1": "One weekend", "value_2": "One weekend", "value_3": "All season", "value_4": "All season" } },
+        "row_private": { "type": "row", "settings": { "benefit": "Private events", "value_1": "", "value_2": "", "value_3": "One weekend", "value_4": "One weekend" } },
+        "row_car": { "type": "row", "settings": { "benefit": "Sign the Experience Car", "value_1": "", "value_2": "", "value_3": "Opportunity", "value_4": "Opportunity" } }
+      },
+      "block_order": ["row_wall", "row_merch", "row_jacket", "row_semi", "row_private", "row_car"],
+      "settings": {
+        "heading": "Your membership.",
+        "heading_accent": "At a glance.",
+        "subtext": "Compare what's included with each Experience Circuit membership.",
+        "benefit_label": "Benefit",
+        "footnote": "Review each membership for full details.",
+        "anchor_id": "compare",
+        "show_flag": true,
+        "plan_1_name": "Standard",
+        "plan_1_price": "$100",
+        "plan_1_highlight": false,
+        "plan_2_name": "Premium",
+        "plan_2_price": "$250",
+        "plan_2_highlight": false,
+        "plan_3_name": "Founders Club\nThorSport",
+        "plan_3_price": "$500",
+        "plan_3_highlight": true,
+        "plan_4_name": "Founders Club\nGarage 66",
+        "plan_4_price": "$1,000",
+        "plan_4_highlight": true,
+        "plan_5_name": "",
+        "plan_5_price": "",
+        "plan_5_highlight": false
+      }
+    },
+    "sweepstakes": {
+      "type": "ec-sweepstakes",
+      "settings": {
+        "eyebrow": "Free sweepstakes",
+        "heading": "Start with a",
+        "heading_accent": "free entry.",
+        "text": "Enter the free sweepstakes and stay connected with Experience Circuit.",
+        "button_label": "Enter free",
+        "consent_text": "I agree to the sweepstakes rules.",
+        "rules_label": "View official rules.",
+        "fine_print": "No purchase necessary. See official rules.",
+        "success_message": "You're entered! Watch your inbox for sweepstakes updates.",
+        "customer_tags": "sweepstakes"
+      }
+    }
+  },
+  "order": ["hero", "partners", "grid", "compare", "sweepstakes"]
+}

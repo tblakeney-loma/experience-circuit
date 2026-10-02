@@ -1,0 +1,154 @@
+{%- comment -%}
+  Membership product grid for collection templates.
+  Per-product data:
+    - Benefits: metafield custom.benefits (list of single line text); falls back to <li> items in the description
+    - Badge:    product tag "badge:Your text" (e.g. "badge:Includes club jacket")
+    - Red top border: product tag "highlight"
+    - Two-line title: separate lines with " | " or " - " in the product title (e.g. "Founders Club | ThorSport")
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign compare_href = section.settings.compare_anchor | prepend: '#'
+-%}
+
+<section class="ec-section ec-plans" aria-labelledby="EcPlansHeading-{{ section.id }}">
+  <div class="ec-container">
+    <header class="ec-plans__header">
+      <div>
+        <h2 id="EcPlansHeading-{{ section.id }}" class="ec-display ec-plans__heading">
+          {{- section.settings.heading | default: collection.title -}}
+        </h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="ec-plans__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+        {%- if section.settings.show_count and collection -%}
+          <p class="ec-plans__count">
+            {{ collection.products_count }}
+            {% if collection.products_count == 1 %}membership{% else %}memberships{% endif %}
+          </p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_sort and collection.sort_options.size > 0 -%}
+        <div class="ec-plans__sort">
+          <label for="EcSort-{{ section.id }}" class="visually-hidden">Sort by</label>
+          <select id="EcSort-{{ section.id }}" onchange="ecSortCollection(this.value)">
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                Sort: {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <ul class="ec-plans__grid" role="list">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign badge = blank
+            assign highlight = false
+            for tag in product.tags
+              assign tag_lower = tag | downcase
+              if tag_lower == 'highlight'
+                assign highlight = true
+              elsif tag_lower contains 'badge:'
+                assign badge = tag | split: ':' | last | strip
+              endif
+            endfor
+
+            assign title_lines = product.title | replace: ' – ', ' | ' | replace: ' - ', ' | ' | split: ' | '
+          -%}
+          <li class="ec-plan{% if highlight %} ec-plan--highlight{% endif %}">
+            <a class="ec-plan__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_media -%}
+                {{
+                  product.featured_media
+                  | image_url: width: 800
+                  | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 1100px) 300px, (min-width: 750px) 45vw, 90vw', alt: product.featured_media.alt
+                }}
+              {%- else -%}
+                {{ 'product-apparel-1' | placeholder_svg_tag }}
+              {%- endif -%}
+              {%- if badge != blank -%}
+                <span class="ec-plan__badge">{{ badge }}</span>
+              {%- endif -%}
+            </a>
+
+            <div class="ec-plan__body">
+              <h3 class="ec-display ec-plan__title">
+                <a href="{{ product.url }}">
+                  {{- title_lines.first -}}
+                  {%- if title_lines.size > 1 -%}
+                    <span class="ec-plan__subtitle">{{ title_lines | slice: 1, 5 | join: ' ' }}</span>
+                  {%- endif -%}
+                </a>
+              </h3>
+
+              <p class="ec-plan__price">
+                {%- if product.price_varies -%}From {% endif -%}
+                {{ product.price | money_without_trailing_zeros }}
+              </p>
+
+              {%- render 'ec-product-benefits', product: product, class: 'ec-plan__benefits', limit: section.settings.max_benefits -%}
+
+              <div class="ec-plan__actions">
+                <a class="ec-btn ec-btn--primary" href="{{ product.url }}">
+                  {{- section.settings.button_label -}}
+                  <span class="visually-hidden">: {{ product.title }}</span>
+                </a>
+                {%- if section.settings.compare_label != blank -%}
+                  <a class="ec-plan__compare" href="{{ compare_href }}">{{ section.settings.compare_label }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          </li>
+        {%- else -%}
+          <li class="ec-plans__empty">
+            {%- if request.design_mode -%}
+              Add membership products to this collection to see them here.
+            {%- else -%}
+              Memberships are coming soon.
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="ec-plans__pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+<script>
+  window.ecSortCollection = window.ecSortCollection || function (value) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort_by', value);
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+  };
+</script>
+
+{% schema %}
+{
+  "name": "EC Membership grid",
+  "tag": "div",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Defaults to the collection title.", "default": "Choose your membership" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Compare four ways to join the circuit." },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 24, "step": 4, "default": 12 },
+    { "type": "range", "id": "max_benefits", "label": "Max benefits per card", "min": 2, "max": 10, "step": 1, "default": 6 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View membership" },
+    { "type": "text", "id": "compare_label", "label": "Compare link label", "info": "Leave blank to hide.", "default": "Compare benefits" },
+    { "type": "text", "id": "compare_anchor", "label": "Compare link target ID", "info": "Must match the comparison table's section ID.", "default": "compare" }
+  ],
+  "presets": [{ "name": "EC Membership grid" }]
+}
+{% endschema %}

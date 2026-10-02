@@ -1,0 +1,11 @@
+{%- comment -%}
+  Experience Circuit brand fonts + shared stylesheet for the custom ec-* sections.
+  Rendered from layout/theme.liquid.
+{%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Exo+2:ital,wght@1,800;1,900&family=Mr+Dafoe&display=swap"
+>
+{{ 'experience-circuit.css' | asset_url | stylesheet_tag }}

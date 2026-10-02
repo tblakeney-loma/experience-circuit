@@ -1,0 +1,149 @@
+<section
+  class="ec-section ec-hero"
+  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ec-hero-height: {{ section.settings.min_height }}px;"
+  aria-labelledby="EcHeroHeading-{{ section.id }}"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="ec-bg-media" style="--ec-focal: {{ section.settings.image.presentation.focal_point | default: 'center' }};">
+      {%- if section.settings.image_mobile != blank -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ section.settings.image_mobile | image_url: width: 750 }} 750w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w"
+          >
+          {{
+            section.settings.image
+            | image_url: width: 2400
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              sizes: '100vw',
+              widths: '750, 1100, 1500, 1920, 2400'
+          }}
+        </picture>
+      {%- else -%}
+        {{
+          section.settings.image
+          | image_url: width: 2400
+          | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400'
+        }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="ec-hero__overlay" aria-hidden="true"></div>
+
+  <div class="ec-container ec-hero__inner">
+    <div class="ec-hero__content">
+      {%- if section.settings.show_breadcrumbs and template.name != 'index' -%}
+        <nav class="ec-breadcrumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            {%- if collection -%}
+              <li><a href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a></li>
+            {%- elsif page -%}
+              <li><a href="{{ page.url }}" aria-current="page">{{ page.title }}</a></li>
+            {%- endif -%}
+          </ol>
+        </nav>
+      {%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 id="EcHeroHeading-{{ section.id }}" class="ec-display ec-hero__heading">
+        {%- if section.settings.heading != blank -%}
+          <span>{{ section.settings.heading | newline_to_br }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading_accent != blank -%}
+          <span class="ec-accent">{{ section.settings.heading_accent | newline_to_br }}</span>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.text != blank -%}
+        <p class="ec-hero__text">{{ section.settings.text | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a class="ec-btn ec-btn--primary" href="{{ section.settings.button_link | default: '#' }}">
+          {{- section.settings.button_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.tagline != blank -%}
+      <p class="ec-hero__tagline">{{ section.settings.tagline | newline_to_br }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Hero",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile background image",
+      "info": "Optional. Falls back to the main image."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Left shade strength",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height",
+      "min": 360,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    { "type": "header", "content": "Content" },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "info": "Not shown on the homepage.",
+      "default": false
+    },
+    { "type": "text", "id": "eyebrow", "label": "Label above heading" },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading (white)",
+      "default": "More than\na race."
+    },
+    {
+      "type": "textarea",
+      "id": "heading_accent",
+      "label": "Heading (red)",
+      "default": "A higher\ngear."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Exclusive access. Unforgettable experiences.\nA community built for what drives you."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the Circuit" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Side tagline",
+      "info": "One line per row. Hidden on mobile.",
+      "default": "Fans.\nTeams.\nExperiences.\nAll together."
+    }
+  ],
+  "presets": [{ "name": "EC Hero" }]
+}
+{% endschema %}
