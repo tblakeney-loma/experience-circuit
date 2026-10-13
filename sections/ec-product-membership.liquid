@@ -1,20 +1,79 @@
 {%- comment -%}
   Main product section for membership products (template: product.membership-tiers).
-  - Intro text: metafield custom.intro, else the description text before its first bullet list
+  - Description: shown with its full formatting. When the benefits come from the description's
+    bullet list, the text before the list renders above the checklist and the text after it below.
+    When metafield custom.benefits is set, the whole description renders above the checklist.
+  - Intro override: metafield custom.intro replaces the text above the checklist
   - Benefits:   see snippets/ec-product-benefits.liquid
 {%- endcomment -%}
 {%- liquid
   assign parent = collection | default: section.settings.collection
   assign current_variant = product.selected_or_first_available_variant
 
-  assign intro = product.metafields.custom.intro.value
-  if intro == blank
-    assign intro = product.description | split: '<ul' | first | split: '<ol' | first | strip_html | strip
+  assign description = product.description
+  assign description_before = description
+  assign description_after = ''
+
+  if product.metafields.custom.benefits.value == blank and description contains '<li'
+    assign description_before = description | split: '<ul' | first | split: '<ol' | first
+
+    # Everything after the last closing list tag
+    assign description_after = description
+    assign close_tags = '</ul>,</ol>' | split: ','
+    for close_tag in close_tags
+      if description_after contains close_tag
+        assign after_parts = description_after | split: close_tag
+        if after_parts.size > 1
+          assign description_after = after_parts | last
+        else
+          assign description_after = ''
+        endif
+      endif
+    endfor
   endif
 
-  assign button_label = section.settings.button_label | replace: '[title]', product.title
+  if product.metafields.custom.intro != blank
+    assign description_before = product.metafields.custom.intro | metafield_tag
+  endif
+
+  # Text checks so empty leftovers (e.g. "<p></p>") don't render; images count as content
+  assign description_before_text = description_before | strip_html | strip
+  if description_before contains '<img'
+    assign description_before_text = 'image'
+  endif
+  assign description_after_text = description_after | strip_html | strip
+  if description_after contains '<img'
+    assign description_after_text = 'image'
+  endif
+
+  # Tiers as separate products: the tier links come from the "Tier products" setting
+  capture tier_label
+    render 'ec-tier-label', product: product
+  endcapture
+  capture base_title
+    render 'ec-tier-label', product: product, part: 'base'
+  endcapture
+  assign tier_products = section.settings.tier_products
+  assign has_tier_nav = false
+  if tier_products.size > 0
+    assign has_tier_nav = true
+  endif
+  assign display_title = product.title | replace: ' | ', ' — '
+
+  # [title] and [tier] are filled here; [variant] here and again in JS when a variant changes
+  assign button_label_template = section.settings.button_label | replace: '[title]', display_title | replace: '[tier]', tier_label
+  assign variant_name = current_variant.title
+  if product.has_only_default_variant
+    assign button_label_template = button_label_template | replace: ' — [variant]', '' | replace: ' - [variant]', ''
+    assign variant_name = ''
+  endif
+  assign button_label = button_label_template | replace: '[variant]', variant_name
+  assign events_label_template = section.settings.events_link_label | replace: '[tier]', tier_label
+  assign events_label = events_label_template | replace: '[variant]', variant_name
+
   assign media_count = product.media.size
   assign main_image_id = 'EcMainImage-' | append: section.id
+  assign form_id = 'EcProductForm-' | append: section.id
 -%}
 
 <section class="ec-section ec-pdp" aria-labelledby="EcProductTitle-{{ section.id }}">
@@ -26,7 +85,11 @@
           {%- if parent -%}
             <li><a href="{{ parent.url }}">{{ parent.title }}</a></li>
           {%- endif -%}
-          <li><a href="{{ product.url }}" aria-current="page">{{ product.title }}</a></li>
+          <li>
+            <a href="{{ product.url }}" aria-current="page">
+              {%- if has_tier_nav -%}{{ base_title }}{%- else -%}{{ display_title }}{%- endif -%}
+            </a>
+          </li>
         </ol>
       </nav>
     {%- endif -%}
@@ -82,17 +145,91 @@
           <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
         {%- endif -%}
 
-        <h1 id="EcProductTitle-{{ section.id }}" class="ec-display ec-pdp__title">{{ product.title }}</h1>
+        <h1 id="EcProductTitle-{{ section.id }}" class="ec-display ec-pdp__title">
+          {{- base_title -}}
+          {%- if tier_label != blank -%}
+            {%- if has_tier_nav -%}
+              <span class="visually-hidden"> — {{ tier_label }}</span>
+            {%- else -%}
+              <span class="ec-pdp__title-sub">{{ tier_label }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </h1>
+
+        {%- if section.settings.subtitle != blank -%}
+          <p class="ec-pdp__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+
+        {%- if has_tier_nav -%}
+          <nav class="ec-pdp__tiers" aria-labelledby="EcTierLabel-{{ section.id }}">
+            {%- if section.settings.picker_label != blank -%}
+              <p id="EcTierLabel-{{ section.id }}" class="ec-pdp__option-label">{{ section.settings.picker_label }}</p>
+            {%- endif -%}
+            <ul class="ec-pdp__option-values" role="list">
+              {%- for tier_product in tier_products -%}
+                {%- capture link_label -%}{%- render 'ec-tier-label', product: tier_product -%}{%- endcapture -%}
+                <li>
+                  <a
+                    class="ec-pdp__option-button{% unless tier_product.available %} is-unavailable{% endunless %}"
+                    href="{{ tier_product.url }}"
+                    {% if tier_product.id == product.id %}aria-current="page"{% endif %}
+                  >
+                    {{- link_label | default: tier_product.title -}}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+
+        {%- unless product.has_only_default_variant -%}
+          <div class="ec-pdp__options" data-ec-options>
+            {%- for option in product.options_with_values -%}
+              <fieldset class="ec-pdp__option" data-option-index="{{ forloop.index0 }}">
+                <legend class="ec-pdp__option-label">
+                  {%- if product.options_with_values.size == 1 and section.settings.picker_label != blank -%}
+                    {{ section.settings.picker_label }}
+                  {%- else -%}
+                    {{ option.name }}
+                  {%- endif -%}
+                </legend>
+                <div class="ec-pdp__option-values">
+                  {%- for value in option.values -%}
+                    {%- assign input_id = 'EcOpt-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                    <input
+                      type="radio"
+                      class="ec-pdp__option-input"
+                      id="{{ input_id }}"
+                      name="ec-option-{{ section.id }}-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      form="{{ form_id }}"
+                      {% if option.selected_value == value %}checked{% endif %}
+                    >
+                    <label class="ec-pdp__option-button{% unless value.available %} is-unavailable{% endunless %}" for="{{ input_id }}">
+                      {{- value -}}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
 
         <p class="ec-pdp__price" id="EcPrice-{{ section.id }}">
-          {{ current_variant.price | money_without_trailing_zeros }}
-          {%- if current_variant.compare_at_price > current_variant.price -%}
-            <s class="ec-pdp__compare-price">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</s>
-          {%- endif -%}
+          <span data-ec-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          <s class="ec-pdp__compare-price" data-ec-compare-price {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+            {{- current_variant.compare_at_price | money_without_trailing_zeros -}}
+          </s>
         </p>
+        {%- if has_tier_nav and tier_label != blank -%}
+          <p class="ec-pdp__variant-title">{{ tier_label }}</p>
+        {%- endif -%}
+        {%- unless product.has_only_default_variant -%}
+          <p class="ec-pdp__variant-title" data-ec-variant-title>{{ current_variant.title }}</p>
+        {%- endunless -%}
 
-        {%- if intro != blank -%}
-          <p class="ec-pdp__intro">{{ intro }}</p>
+        {%- if description_before_text != blank -%}
+          <div class="ec-pdp__description">{{ description_before }}</div>
         {%- endif -%}
 
         {%- capture benefits_markup -%}
@@ -105,33 +242,26 @@
           {{ benefits_markup }}
         {%- endif -%}
 
-        {%- assign form_id = 'EcProductForm-' | append: section.id -%}
+        {%- if description_after_text != blank -%}
+          <div class="ec-pdp__description ec-pdp__description--after">{{ description_after }}</div>
+        {%- endif -%}
+
+        {%- if events_label_template != blank -%}
+          <a class="ec-pdp__events-link" href="#{{ section.settings.events_anchor }}" data-ec-events-link>
+            <span data-ec-events-label>{{ events_label }}</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        {%- endif -%}
+
         {%- form 'product', product, id: form_id, class: 'ec-pdp__form' -%}
-          {%- if product.has_only_default_variant -%}
-            <input type="hidden" name="id" value="{{ current_variant.id }}">
-          {%- else -%}
-            <label class="ec-pdp__variant-label" for="EcVariant-{{ section.id }}">
-              {{ product.options | join: ' / ' }}
-            </label>
-            <select id="EcVariant-{{ section.id }}" name="id" class="ec-pdp__variant-select">
-              {%- for variant in product.variants -%}
-                <option
-                  value="{{ variant.id }}"
-                  data-price="{{ variant.price | money_without_trailing_zeros }}"
-                  {% if variant == current_variant %}selected{% endif %}
-                  {% unless variant.available %}disabled{% endunless %}
-                >
-                  {{ variant.title }}{% unless variant.available %} — Sold out{% endunless %}
-                </option>
-              {%- endfor -%}
-            </select>
-          {%- endif -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-ec-variant-id>
           <input type="hidden" name="quantity" value="1">
 
           <button
             type="submit"
             name="add"
             class="ec-btn ec-btn--primary ec-pdp__submit"
+            data-ec-submit
             {% unless current_variant.available %}disabled{% endunless %}
           >
             {%- if current_variant.available -%}
@@ -141,6 +271,24 @@
             {%- endif -%}
           </button>
         {%- endform -%}
+
+        {%- unless product.has_only_default_variant -%}
+          <script type="application/json" data-ec-variants>
+            [
+              {%- for variant in product.variants -%}
+                {
+                  "id": {{ variant.id }},
+                  "title": {{ variant.title | json }},
+                  "options": {{ variant.options | json }},
+                  "available": {{ variant.available | json }},
+                  "price": {{ variant.price | money_without_trailing_zeros | json }},
+                  "compare_at_price": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros | json }}{% else %}null{% endif %},
+                  "image": {% if variant.featured_media %}{{ variant.featured_media | image_url: width: 1600 | json }}{% else %}null{% endif %}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          </script>
+        {%- endunless -%}
 
         {%- if section.settings.compare_label != blank and parent -%}
           <a class="ec-pdp__compare" href="{{ parent.url }}#{{ section.settings.compare_anchor }}">
@@ -195,13 +343,64 @@
       });
     });
 
-    const select = root.querySelector('#EcVariant-{{ section.id }}');
-    const price = root.querySelector('#EcPrice-{{ section.id }}');
-    if (select && price) {
-      select.addEventListener('change', () => {
-        price.textContent = select.selectedOptions[0].dataset.price;
-      });
-    }
+    // Variant / tier picker
+    const variantsEl = root.querySelector('[data-ec-variants]');
+    if (!variantsEl) return;
+
+    const variants = JSON.parse(variantsEl.textContent);
+    const buttonTemplate = {{ button_label_template | json }};
+    const eventsTemplate = {{ events_label_template | json }};
+    const soldOutLabel = {{ section.settings.sold_out_label | json }};
+    const fieldsets = [...root.querySelectorAll('[data-ec-options] fieldset')];
+
+    const el = (selector) => root.querySelector(selector);
+    const idInput = el('[data-ec-variant-id]');
+    const submit = el('[data-ec-submit]');
+
+    const selectedOptions = () =>
+      fieldsets.map((fieldset) => fieldset.querySelector('input:checked')?.value);
+
+    const update = () => {
+      const options = selectedOptions();
+      const variant = variants.find((v) => v.options.every((value, i) => value === options[i]));
+
+      if (!variant) {
+        submit.disabled = true;
+        submit.textContent = soldOutLabel;
+        return;
+      }
+
+      idInput.value = variant.id;
+      el('[data-ec-price]').textContent = variant.price;
+
+      const compare = el('[data-ec-compare-price]');
+      compare.hidden = !variant.compare_at_price;
+      compare.textContent = variant.compare_at_price || '';
+
+      const title = el('[data-ec-variant-title]');
+      if (title) title.textContent = variant.title;
+
+      submit.disabled = !variant.available;
+      submit.textContent = variant.available ? buttonTemplate.replace('[variant]', variant.title) : soldOutLabel;
+
+      const eventsLabel = el('[data-ec-events-label]');
+      if (eventsLabel) eventsLabel.textContent = eventsTemplate.replace('[variant]', variant.title);
+
+      if (variant.image && main) {
+        main.removeAttribute('srcset');
+        main.src = variant.image;
+      }
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', variant.id);
+      window.history.replaceState({}, '', url.toString());
+
+      document.dispatchEvent(
+        new CustomEvent('ec:variant-change', { detail: { sectionId: '{{ section.id }}', variant } })
+      );
+    };
+
+    fieldsets.forEach((fieldset) => fieldset.addEventListener('change', update));
   })();
 </script>
 
@@ -221,13 +420,37 @@
     { "type": "text", "id": "eyebrow", "label": "Label above title", "default": "Experience Circuit Memberships" },
     { "type": "text", "id": "media_caption", "label": "Image caption", "default": "Membership artwork for illustration." },
     { "type": "text", "id": "benefits_heading", "label": "Benefits heading", "default": "Your membership includes" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "info": "Shown under the title. Can be connected to a product metafield." },
     {
       "type": "text",
       "id": "button_label",
       "label": "Button label",
-      "info": "[title] is replaced with the product title.",
+      "info": "[title] = product title (\" | \" shows as \" — \"), [tier] = tier name, [variant] = selected variant.",
       "default": "Join [title]"
     },
+    { "type": "header", "content": "Tiers" },
+    {
+      "type": "product_list",
+      "id": "tier_products",
+      "label": "Tier products",
+      "info": "Each tier is its own product. Pick them in display order; they appear as tier buttons that link between the products. Tier names come from the product title after \" | \" (e.g. \"Winner's Circle | Standard\") or the custom.tier metafield.",
+      "limit": 6
+    },
+    {
+      "type": "text",
+      "id": "picker_label",
+      "label": "Tier picker label",
+      "info": "Shown above the tier buttons (also replaces a single variant option name).",
+      "default": "Choose your tier"
+    },
+    {
+      "type": "text",
+      "id": "events_link_label",
+      "label": "Events link label",
+      "info": "e.g. \"Explore [tier] events\". Leave blank to hide."
+    },
+    { "type": "text", "id": "events_anchor", "label": "Events link target ID", "info": "Matches the EC Tier events section ID.", "default": "tier-events" },
+    { "type": "header", "content": "Links" },
     { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
     { "type": "text", "id": "compare_label", "label": "Compare link label", "info": "Leave blank to hide.", "default": "Compare memberships" },
     { "type": "text", "id": "compare_anchor", "label": "Compare link target ID", "info": "Matches the comparison table's section ID on the collection page.", "default": "compare" }

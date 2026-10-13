@@ -1,0 +1,35 @@
+{%- assign items = section.settings.items | newline_to_br | split: '<br />' -%}
+<div
+  class="ec-section ec-ticker"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="ec-container">
+    <ul class="ec-ticker__list" role="list">
+      {%- for item in items -%}
+        {%- assign label = item | strip -%}
+        {%- if label != blank -%}
+          <li>{{ label }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "EC Ticker strip",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "Items",
+      "info": "One per line. Shown with a + between them.",
+      "default": "Fans\nTeams\nExperiences\nAll together"
+    },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#e3232c" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "EC Ticker strip" }]
+}
+{% endschema %}

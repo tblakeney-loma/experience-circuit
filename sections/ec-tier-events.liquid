@@ -1,0 +1,184 @@
+{%- comment -%}
+  Lists the events (blocks) for the current product's tier.
+  Each tier is its own product; the tier name comes from snippets/ec-tier-label.liquid
+  (title after " | ", e.g. "Winner's Circle | Standard", or the custom.tier metafield).
+  An event's "Tier" must match that name; separate several with commas.
+{%- endcomment -%}
+{%- liquid
+  capture current_tier
+    render 'ec-tier-label', product: product
+  endcapture
+  assign current_tier_handle = current_tier | handleize
+  assign visible_limit = section.settings.visible_count
+
+  # Pre-pass: count this tier's events so the header can show the total
+  assign match_count = 0
+  for block in section.blocks
+    assign tiers = block.settings.tier | split: ','
+    for tier in tiers
+      assign handle = tier | strip | handleize
+      if handle == current_tier_handle and current_tier_handle != blank
+        assign match_count = match_count | plus: 1
+        break
+      endif
+    endfor
+  endfor
+
+  if match_count == 1
+    assign count_text = section.settings.count_text_one
+  else
+    assign count_text = section.settings.count_text
+  endif
+  assign count_text = count_text | replace: '[count]', match_count | replace: '[tier]', current_tier
+  assign anchor_id = section.settings.anchor_id | default: 'tier-events'
+-%}
+
+<section
+  id="{{ anchor_id }}"
+  class="ec-section ec-events"
+  data-ec-events
+  aria-labelledby="EcEventsHeading-{{ section.id }}"
+>
+  <div class="ec-container">
+    <header class="ec-events__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="EcEventsHeading-{{ section.id }}" class="ec-display ec-events__heading">
+        {{- section.settings.heading | replace: '[tier]', current_tier | strip -}}
+      </h2>
+      {%- if match_count > 0 -%}
+        <p class="ec-events__count">{{ count_text }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if match_count > 0 -%}
+      <ul class="ec-events__list" role="list" id="EcEventsList-{{ section.id }}">
+        {%- assign shown = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign matches = false
+            assign tiers = block.settings.tier | split: ','
+            for tier in tiers
+              assign handle = tier | strip | handleize
+              if handle == current_tier_handle
+                assign matches = true
+                break
+              endif
+            endfor
+            unless matches
+              continue
+            endunless
+            assign shown = shown | plus: 1
+          -%}
+          <li
+            class="ec-events__row{% if shown > visible_limit %} ec-events__row--extra{% endif %}"
+            {% if shown > visible_limit %}hidden{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <p class="ec-events__date">{{ block.settings.date }}</p>
+            <div class="ec-events__main">
+              <h3 class="ec-events__race">{{ block.settings.race }}</h3>
+              {%- if block.settings.track != blank -%}
+                <p class="ec-events__track">{{ block.settings.track }}</p>
+              {%- endif -%}
+            </div>
+            <div class="ec-events__meta">
+              {%- if block.settings.team != blank -%}
+                <p class="ec-events__team">{{ block.settings.team }}</p>
+              {%- endif -%}
+              {%- if section.settings.show_series and block.settings.series != blank -%}
+                <p class="ec-events__series">{{ block.settings.series }}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if match_count > visible_limit -%}
+        <button
+          type="button"
+          class="ec-events__toggle"
+          aria-expanded="false"
+          aria-controls="EcEventsList-{{ section.id }}"
+          data-ec-events-toggle
+          data-label-more="{{ section.settings.view_all_label | replace: '[tier]', current_tier | escape }}"
+          data-label-less="{{ section.settings.view_less_label | escape }}"
+        >
+          <span data-ec-events-toggle-label>{{ section.settings.view_all_label | replace: '[tier]', current_tier }}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      {%- endif -%}
+    {%- else -%}
+      <p class="ec-events__empty">{{ section.settings.empty_text }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const section = document.getElementById({{ anchor_id | json }});
+    const toggle = section?.querySelector('[data-ec-events-toggle]');
+    if (!toggle) return;
+
+    const label = toggle.querySelector('[data-ec-events-toggle-label]');
+    const extras = section.querySelectorAll('.ec-events__row--extra');
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+      extras.forEach((row) => (row.hidden = !expanded));
+      toggle.setAttribute('aria-expanded', String(expanded));
+      label.textContent = expanded ? toggle.dataset.labelLess : toggle.dataset.labelMore;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EC Tier events",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the events whose Tier matches this product's tier name — the part of the product title after \" | \" (e.g. \"Winner's Circle | Standard\"), or the custom.tier metafield."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "The Experience Circuit" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "[tier] = this product's tier.", "default": "[tier] events" },
+    { "type": "text", "id": "count_text", "label": "Count text", "info": "[count] and [tier] are replaced.", "default": "[count] events in this tier" },
+    { "type": "text", "id": "count_text_one", "label": "Count text (one event)", "default": "[count] event in this tier" },
+    { "type": "range", "id": "visible_count", "label": "Events shown before \"View full schedule\"", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View full [tier] schedule" },
+    { "type": "text", "id": "view_less_label", "label": "Show fewer label", "default": "Show fewer events" },
+    { "type": "text", "id": "empty_text", "label": "No events text", "default": "Events for this tier will be announced soon." },
+    { "type": "checkbox", "id": "show_series", "label": "Show series under team", "default": false },
+    { "type": "text", "id": "anchor_id", "label": "Section ID", "info": "Used by the \"Explore events\" link.", "default": "tier-events" }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event",
+      "settings": [
+        { "type": "text", "id": "date", "label": "Date", "info": "e.g. Feb 27", "default": "Feb 27" },
+        { "type": "text", "id": "race", "label": "Race / event", "default": "Race name" },
+        { "type": "text", "id": "track", "label": "Track" },
+        { "type": "text", "id": "team", "label": "Team" },
+        { "type": "text", "id": "series", "label": "Series" },
+        {
+          "type": "text",
+          "id": "tier",
+          "label": "Tier",
+          "info": "Must match a tier product's name, e.g. Standard. Separate several with commas.",
+          "default": "Standard"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EC Tier events",
+      "blocks": [{ "type": "event" }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="ec-section ec-intro"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="ec-container ec-intro__grid">
+    <div class="ec-intro__title">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ec-eyebrow{% if section.settings.eyebrow_dash %} ec-eyebrow--dash{% endif %}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="ec-display ec-intro__heading">
+        {%- if section.settings.heading != blank -%}
+          <span>{{ section.settings.heading | newline_to_br }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading_accent != blank -%}
+          <span class="ec-accent">{{ section.settings.heading_accent | newline_to_br }}</span>
+        {%- endif -%}
+      </h2>
+    </div>
+
+    <div class="ec-intro__copy">
+      {%- if section.settings.lead != blank -%}
+        <p class="ec-intro__lead">{{ section.settings.lead }}</p>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <div class="ec-intro__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EC Intro split",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "One community. More connection." },
+    { "type": "checkbox", "id": "eyebrow_dash", "label": "Red dash before label", "default": true },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Beyond the track." },
+    { "type": "textarea", "id": "heading_accent", "label": "Heading (red)", "default": "Closer to the sport." },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Intro paragraph",
+      "default": "Experience Circuit is a nationwide tour bringing fans together in host cities throughout the 2027 racing season."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Through offsite events, family activities and member experiences, we're creating more ways to connect with the teams, people and community that make racing unforgettable.</p>"
+    },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#f5f5f3" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0c" },
+    { "type": "text", "id": "anchor_id", "label": "Section ID", "info": "Lets buttons link here with #id." }
+  ],
+  "presets": [{ "name": "EC Intro split" }]
+}
+{% endschema %}

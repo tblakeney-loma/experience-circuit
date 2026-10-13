@@ -1,8 +1,8 @@
+# "Horizon Experience Circuit" (#198079217830) is LIVE as of 2026-10-08.
+# Add a `theme = "<id>"` line here once a new unpublished dev theme exists.
 [environments.development]
 store = "qac8a0-uk.myshopify.com"
-theme = "198079217830"
 
 [environments.production]
 store = "qac8a0-uk.myshopify.com"
-theme = "197990645926"
-
+theme = "198079217830"

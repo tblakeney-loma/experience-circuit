@@ -1,0 +1,20 @@
+{%- comment -%}
+  Outputs a product's tier name (plain text, no whitespace), or nothing.
+  Source: metafield custom.tier, else the part of the title after " | ", " – " or " - "
+  (e.g. "Winner's Circle | Standard" -> "Standard").
+
+  Accepts:
+    product {Object}
+    part    {String} - 'tier' (default) or 'base' (the title before the separator)
+{%- endcomment -%}
+{%- liquid
+  assign title_parts = product.title | replace: ' — ', ' | ' | replace: ' – ', ' | ' | replace: ' - ', ' | ' | split: ' | '
+
+  if part == 'base'
+    echo title_parts.first | strip
+  elsif product.metafields.custom.tier != blank
+    echo product.metafields.custom.tier.value | strip
+  elsif title_parts.size > 1
+    echo title_parts.last | strip
+  endif
+-%}

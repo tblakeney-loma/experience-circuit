@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ec-hero",
+      "settings": {
+        "overlay_opacity": 75,
+        "min_height": 520,
+        "show_breadcrumbs": false,
+        "eyebrow": "About Experience Circuit",
+        "eyebrow_dash": true,
+        "heading": "The race is just",
+        "heading_accent": "the beginning.",
+        "text": "The fans. The teams. The moments in between.\nExperience Circuit brings them together for a race weekend\nthat goes beyond the track.",
+        "button_label": "Explore the experiences ↓",
+        "button_link": "#experiences",
+        "button2_label": "The Checkered Flag",
+        "button2_link": "#checkered-flag",
+        "tagline": "",
+        "side_kicker": "A new way to experience",
+        "side_title": "Race weekend",
+        "side_footer": "Coming in 2027",
+        "video_on_mobile": true,
+        "show_pause_button": true
+      }
+    },
+    "ticker": {
+      "type": "ec-ticker",
+      "settings": {
+        "items": "Fans\nTeams\nExperiences\nAll together",
+        "background_color": "#e3232c",
+        "text_color": "#ffffff"
+      }
+    },
+    "intro": {
+      "type": "ec-intro-split",
+      "settings": {
+        "eyebrow": "One community. More connection.",
+        "eyebrow_dash": true,
+        "heading": "Beyond the track.",
+        "heading_accent": "Closer to the sport.",
+        "lead": "Experience Circuit is a nationwide tour bringing fans together in host cities throughout the 2027 racing season.",
+        "body": "<p>Through offsite events, family activities and member experiences, we're creating more ways to connect with the teams, people and community that make racing unforgettable.</p><p>Whether you're joining us for an evening out or making it a family day, there's more to experience beyond race day.</p>",
+        "background_color": "#f5f5f3",
+        "text_color": "#0b0b0c",
+        "anchor_id": "about"
+      }
+    },
+    "experiences": {
+      "type": "ec-feature-cards",
+      "blocks": {
+        "burnout": {
+          "type": "card",
+          "settings": {
+            "tag": "Bar / Party",
+            "title": "Burnout\nNights",
+            "text": "<p>Keep the weekend energy going with high-energy nights in the host city. Gather with fellow fans and celebrate the sport that brought you together.</p>",
+            "footer": "Open to the public · Member benefits"
+          }
+        },
+        "family": {
+          "type": "card",
+          "settings": {
+            "tag": "Family / Kids",
+            "title": "Kids &\nFamily Day",
+            "text": "<p>Bring the whole crew for daytime, hands-on activities and all-ages fun. A chance for fans of every generation to share in the excitement of racing.</p>",
+            "footer": "Open to the public · Member benefits"
+          }
+        },
+        "dinner": {
+          "type": "card",
+          "settings": {
+            "tag": "Private / Premium",
+            "title": "Winners Circle\nPartner Dinner",
+            "text": "<p>An intimate evening with drivers, teams and partners. A premium gathering that brings the people behind the sport into the race-weekend experience.</p>",
+            "footer": "Premium members & partners"
+          }
+        }
+      },
+      "block_order": [
+        "burnout",
+        "family",
+        "dinner"
+      ],
+      "settings": {
+        "eyebrow": "The weekend experiences",
+        "eyebrow_dash": true,
+        "heading": "Three ways to",
+        "heading_accent": "feel the circuit.",
+        "intro": "From an evening in the host city to all-ages fun, discover the experiences taking shape for 2027.",
+        "footnote": "Event details and availability will be announced by location. Experiences and member benefits may vary.",
+        "background_color": "#0b0b0c",
+        "text_color": "#ffffff",
+        "anchor_id": "experiences"
+      }
+    },
+    "checkered_flag": {
+      "type": "ec-image-text",
+      "settings": {
+        "eyebrow": "The Checkered Flag",
+        "eyebrow_dash": true,
+        "heading": "A place for you.",
+        "subheading": "A symbol for us all.",
+        "subheading_large": true,
+        "lead": "",
+        "body": "<p>The checkered flag is an iconic part of racing. With Experience Circuit, it's also a way to recognize the fans who are part of our community.</p><p>Checkered Flag recognition is included with Checkered Club membership and above, giving members a place in the Experience Circuit story.</p>",
+        "note": "More details about the flag and member recognition will be unveiled as we get closer to 2027.",
+        "button_label": "Explore membership ↗",
+        "button_link": "shopify://collections/memberships",
+        "button_style": "primary",
+        "script_text": "",
+        "image_position": "left",
+        "image_ratio": "square",
+        "image_accent": true,
+        "spacing": "roomy",
+        "background_color": "#f5f5f3",
+        "text_color": "#0b0b0c",
+        "anchor_id": "checkered-flag"
+      }
+    },
+    "checkered_club": {
+      "type": "ec-image-text",
+      "settings": {
+        "eyebrow": "Keep the connection going",
+        "eyebrow_dash": true,
+        "heading": "The Checkered Club.",
+        "subheading": "Your fan community.",
+        "subheading_large": true,
+        "lead": "",
+        "body": "<p>Race weekend is where it begins. Checkered Club keeps the community moving through member experiences, local gatherings and opportunities to connect with fellow fans beyond the track.</p>",
+        "note": "",
+        "button_label": "Find your membership ↗",
+        "button_link": "shopify://collections/memberships",
+        "button_style": "outline-light",
+        "script_text": "",
+        "image_position": "left",
+        "image_ratio": "landscape",
+        "image_accent": false,
+        "spacing": "roomy",
+        "background_color": "#0b0b0c",
+        "text_color": "#ffffff",
+        "anchor_id": "checkered-club"
+      }
+    },
+    "insider_cta": {
+      "type": "ec-cta-banner",
+      "settings": {
+        "layout": "split",
+        "background_color": "#e3232c",
+        "overlay_opacity": 0,
+        "eyebrow": "The road to 2027",
+        "eyebrow_dash": true,
+        "heading": "More moments.\nMore to come.",
+        "text": "We're just getting started. More cities, event details and member experiences will be unveiled in the coming weeks. Become an Insider to stay connected as the Circuit takes shape.",
+        "button_label": "Become an Insider ↗",
+        "button_style": "light"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "intro",
+    "experiences",
+    "checkered_flag",
+    "checkered_club",
+    "insider_cta"
+  ]
+}

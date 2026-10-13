@@ -1,0 +1,285 @@
+{
+  "sections": {
+    "main": {
+      "type": "ec-product-membership",
+      "blocks": {
+        "questions": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Questions about joining?",
+            "content": "<p>Have a question about Winner’s Circle tiers or race weekends? Reach out to the Experience Circuit team and we’ll be happy to help.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "questions"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "Experience Circuit Memberships",
+        "subtitle": "Choose your tier. Explore the race weekends.",
+        "media_caption": "Membership pass is digital.",
+        "benefits_heading": "",
+        "button_label": "Join [title]",
+        "picker_label": "Choose your tier",
+        "events_link_label": "Explore [tier] events",
+        "events_anchor": "tier-events",
+        "sold_out_label": "Sold out",
+        "compare_label": "Compare memberships",
+        "compare_anchor": "compare"
+      }
+    },
+    "events": {
+      "type": "ec-tier-events",
+      "blocks": {
+        "event_01": {
+          "type": "event",
+          "settings": {
+            "date": "Feb 21",
+            "race": "Daytona 500",
+            "track": "Daytona International Speedway",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Crown Jewel"
+          }
+        },
+        "event_02": {
+          "type": "event",
+          "settings": {
+            "date": "Feb 27",
+            "race": "Bennett Transportation and Logistics 250",
+            "track": "EchoPark Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Standard"
+          }
+        },
+        "event_03": {
+          "type": "event",
+          "settings": {
+            "date": "Mar 6",
+            "race": "Streets of St. Petersburg",
+            "track": "Streets of St. Petersburg",
+            "team": "ThorSport",
+            "series": "Craftsman Truck Series",
+            "tier": "Standard"
+          }
+        },
+        "event_04": {
+          "type": "event",
+          "settings": {
+            "date": "Mar 6",
+            "race": "Circuit of The Americas",
+            "track": "Circuit of The Americas",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        },
+        "event_05": {
+          "type": "event",
+          "settings": {
+            "date": "Mar 13",
+            "race": "Phoenix Raceway",
+            "track": "Phoenix Raceway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Standard"
+          }
+        },
+        "event_06": {
+          "type": "event",
+          "settings": {
+            "date": "Mar 20",
+            "race": "Las Vegas Motor Speedway",
+            "track": "Las Vegas Motor Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        },
+        "event_07": {
+          "type": "event",
+          "settings": {
+            "date": "Apr 25",
+            "race": "Jack Link’s 500",
+            "track": "Talladega Superspeedway",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Premium"
+          }
+        },
+        "event_08": {
+          "type": "event",
+          "settings": {
+            "date": "May 1",
+            "race": "Texas Motor Speedway",
+            "track": "Texas Motor Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Standard"
+          }
+        },
+        "event_09": {
+          "type": "event",
+          "settings": {
+            "date": "May 30",
+            "race": "Coca-Cola 600",
+            "track": "Charlotte Motor Speedway",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Crown Jewel"
+          }
+        },
+        "event_10": {
+          "type": "event",
+          "settings": {
+            "date": "Jun 5",
+            "race": "Nashville Superspeedway",
+            "track": "Nashville Superspeedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        },
+        "event_11": {
+          "type": "event",
+          "settings": {
+            "date": "Jun 19",
+            "race": "Michigan International Speedway",
+            "track": "Michigan International Speedway",
+            "team": "ThorSport",
+            "series": "Craftsman Truck Series",
+            "tier": "Standard"
+          }
+        },
+        "event_12": {
+          "type": "event",
+          "settings": {
+            "date": "Jun 26",
+            "race": "Chicagoland Speedway",
+            "track": "Chicagoland Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Standard"
+          }
+        },
+        "event_13": {
+          "type": "event",
+          "settings": {
+            "date": "Jul 10",
+            "race": "Sonoma Raceway",
+            "track": "Sonoma Raceway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        },
+        "event_14": {
+          "type": "event",
+          "settings": {
+            "date": "Jul 24",
+            "race": "Indianapolis Motor Speedway",
+            "track": "Indianapolis Motor Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        },
+        "event_15": {
+          "type": "event",
+          "settings": {
+            "date": "Aug 1",
+            "race": "Naval Base Coronado",
+            "track": "Naval Base Coronado",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Crown Jewel"
+          }
+        },
+        "event_16": {
+          "type": "event",
+          "settings": {
+            "date": "Aug 14",
+            "race": "Bass Pro Shops Night Race",
+            "track": "Bristol Motor Speedway",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Premium"
+          }
+        },
+        "event_17": {
+          "type": "event",
+          "settings": {
+            "date": "Aug 28",
+            "race": "Coke Zero Sugar 400",
+            "track": "Daytona International Speedway",
+            "team": "Alpha Prime",
+            "series": "Cup Series",
+            "tier": "Crown Jewel"
+          }
+        },
+        "event_18": {
+          "type": "event",
+          "settings": {
+            "date": "Sep 5",
+            "race": "Southern 500",
+            "track": "Darlington Raceway",
+            "team": "Garage 66",
+            "series": "Cup Series",
+            "tier": "Premium"
+          }
+        },
+        "event_19": {
+          "type": "event",
+          "settings": {
+            "date": "Nov 13",
+            "race": "Homestead-Miami Speedway",
+            "track": "Homestead-Miami Speedway",
+            "team": "Alpha Prime",
+            "series": "O’Reilly Series",
+            "tier": "Premium"
+          }
+        }
+      },
+      "block_order": [
+        "event_01",
+        "event_02",
+        "event_03",
+        "event_04",
+        "event_05",
+        "event_06",
+        "event_07",
+        "event_08",
+        "event_09",
+        "event_10",
+        "event_11",
+        "event_12",
+        "event_13",
+        "event_14",
+        "event_15",
+        "event_16",
+        "event_17",
+        "event_18",
+        "event_19"
+      ],
+      "settings": {
+        "eyebrow": "The Experience Circuit",
+        "heading": "[tier] events",
+        "count_text": "[count] events in this tier",
+        "count_text_one": "[count] event in this tier",
+        "visible_count": 3,
+        "view_all_label": "View full [tier] schedule",
+        "view_less_label": "Show fewer events",
+        "empty_text": "Events for this tier will be announced soon.",
+        "show_series": false,
+        "anchor_id": "tier-events"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "events"
+  ]
+}

@@ -30,7 +30,48 @@
       {%- endif -%}
     </div>
   {%- endif -%}
+
+  {%- liquid
+    assign video = section.settings.video
+    assign video_url = section.settings.video_url | strip
+    assign has_video = false
+    if video != blank or video_url != blank
+      assign has_video = true
+    endif
+  -%}
+  {%- if has_video -%}
+    {%- comment -%}
+      Rendered without autoplay; the script starts playback unless the visitor prefers reduced motion
+      (or is on mobile with "Play video on mobile" off). The image above stays visible until it plays.
+    {%- endcomment -%}
+    <div
+      class="ec-bg-media ec-hero__video"
+      data-ec-hero-video
+      data-mobile="{{ section.settings.video_on_mobile }}"
+      aria-hidden="true"
+    >
+      {%- if video != blank -%}
+        {{ video | video_tag: muted: true, loop: true, playsinline: true, controls: false, preload: 'none', image_size: '1920x' }}
+      {%- else -%}
+        <video
+          src="{{ video_url | escape }}"
+          muted
+          loop
+          playsinline
+          preload="none"
+        ></video>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
   <div class="ec-hero__overlay" aria-hidden="true"></div>
+
+  {%- if has_video and section.settings.show_pause_button -%}
+    <button type="button" class="ec-hero__video-toggle" data-ec-hero-video-toggle hidden aria-label="Pause background video">
+      <svg class="ec-hero__icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/></svg>
+      <svg class="ec-hero__icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 3.2v9.6L12.8 8z"/></svg>
+    </button>
+  {%- endif -%}
 
   <div class="ec-container ec-hero__inner">
     <div class="ec-hero__content">
@@ -47,7 +88,7 @@
         </nav>
       {%- endif -%}
       {%- if section.settings.eyebrow != blank -%}
-        <p class="ec-eyebrow">{{ section.settings.eyebrow }}</p>
+        <p class="ec-eyebrow{% if section.settings.eyebrow_dash %} ec-eyebrow--dash{% endif %}">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
       <h1 id="EcHeroHeading-{{ section.id }}" class="ec-display ec-hero__heading">
         {%- if section.settings.heading != blank -%}
@@ -62,18 +103,80 @@
         <p class="ec-hero__text">{{ section.settings.text | newline_to_br }}</p>
       {%- endif -%}
 
-      {%- if section.settings.button_label != blank -%}
-        <a class="ec-btn ec-btn--primary" href="{{ section.settings.button_link | default: '#' }}">
-          {{- section.settings.button_label -}}
-        </a>
+      {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
+        <div class="ec-hero__buttons">
+          {%- if section.settings.button_label != blank -%}
+            <a class="ec-btn ec-btn--primary" href="{{ section.settings.button_link | default: '#' }}">
+              {{- section.settings.button_label -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button2_label != blank -%}
+            <a class="ec-btn ec-btn--outline-light" href="{{ section.settings.button2_link | default: '#' }}">
+              {{- section.settings.button2_label -}}
+            </a>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
 
-    {%- if section.settings.tagline != blank -%}
+    {%- if section.settings.side_title != blank -%}
+      <div class="ec-hero__side">
+        {%- if section.settings.side_kicker != blank -%}
+          <p class="ec-hero__side-kicker">{{ section.settings.side_kicker }}</p>
+        {%- endif -%}
+        <p class="ec-hero__side-title">{{ section.settings.side_title }}</p>
+        {%- if section.settings.side_footer != blank -%}
+          <p class="ec-hero__side-footer">{{ section.settings.side_footer }}</p>
+        {%- endif -%}
+      </div>
+    {%- elsif section.settings.tagline != blank -%}
       <p class="ec-hero__tagline">{{ section.settings.tagline | newline_to_br }}</p>
     {%- endif -%}
   </div>
 </section>
+
+{%- if has_video -%}
+  <script>
+    (() => {
+      const root = document.getElementById('shopify-section-{{ section.id }}');
+      const wrapper = root?.querySelector('[data-ec-hero-video]');
+      const video = wrapper?.querySelector('video');
+      if (!video) return;
+
+      const toggle = root.querySelector('[data-ec-hero-video-toggle]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.matchMedia('(max-width: 749px)').matches;
+      const allowMobile = wrapper.dataset.mobile === 'true';
+
+      // Stay on the image for reduced motion, or on mobile when the video is turned off there
+      if (reducedMotion || (isMobile && !allowMobile)) return;
+
+      const setState = (playing) => {
+        wrapper.classList.toggle('is-playing', playing);
+        if (!toggle) return;
+        toggle.hidden = false;
+        toggle.classList.toggle('is-paused', !playing);
+        toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+      };
+
+      video.muted = true;
+      video.preload = 'auto';
+      video.addEventListener('playing', () => setState(true));
+      video.addEventListener('pause', () => setState(false));
+
+      const play = video.play();
+      if (play) play.catch(() => setState(false));
+
+      toggle?.addEventListener('click', () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -87,6 +190,22 @@
       "label": "Mobile background image",
       "info": "Optional. Falls back to the main image."
     },
+    { "type": "header", "content": "Background video" },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Upload an MP4. Plays muted on a loop over the background image, which shows while it loads and for visitors who prefer reduced motion."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Or MP4 URL",
+      "info": "Direct link to an .mp4 file (e.g. from Content → Files). Used when no video is uploaded above."
+    },
+    { "type": "checkbox", "id": "video_on_mobile", "label": "Play video on mobile", "info": "Off shows the background image on phones to save data.", "default": true },
+    { "type": "checkbox", "id": "show_pause_button", "label": "Show pause button", "info": "Recommended for accessibility.", "default": true },
+    { "type": "header", "content": "Layout" },
     {
       "type": "range",
       "id": "overlay_opacity",
@@ -116,6 +235,7 @@
       "default": false
     },
     { "type": "text", "id": "eyebrow", "label": "Label above heading" },
+    { "type": "checkbox", "id": "eyebrow_dash", "label": "Red dash before label", "default": false },
     {
       "type": "textarea",
       "id": "heading",
@@ -136,13 +256,20 @@
     },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the Circuit" },
     { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "info": "Outlined button. Leave blank to hide." },
+    { "type": "url", "id": "button2_link", "label": "Second button link" },
     {
       "type": "textarea",
       "id": "tagline",
       "label": "Side tagline",
       "info": "One line per row. Hidden on mobile.",
       "default": "Fans.\nTeams.\nExperiences.\nAll together."
-    }
+    },
+    { "type": "header", "content": "Side callout" },
+    { "type": "paragraph", "content": "Replaces the side tagline when a title is set. Hidden on mobile." },
+    { "type": "text", "id": "side_kicker", "label": "Small text above", "info": "e.g. A new way to experience" },
+    { "type": "text", "id": "side_title", "label": "Title", "info": "e.g. Race weekend" },
+    { "type": "text", "id": "side_footer", "label": "Small text below", "info": "e.g. Coming in 2027" }
   ],
   "presets": [{ "name": "EC Hero" }]
 }

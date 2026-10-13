@@ -14,8 +14,12 @@
     assign benefits = ''
     assign parts = product.description | split: '<li'
     for part in parts offset: 1
-      assign item = part | split: '</li>' | first | prepend: '<li' | strip_html | strip
-      if item != blank
+      # part looks like ' class="x">Item <strong>text</strong></li>...'; keep the inner HTML only
+      assign raw = part | split: '</li>' | first
+      assign attrs = raw | split: '>' | first
+      assign item = raw | remove_first: attrs | remove_first: '>' | strip
+      assign item_text = item | strip_html | strip
+      if item_text != blank
         assign benefits = benefits | append: item | append: '||'
       endif
     endfor

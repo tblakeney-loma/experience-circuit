@@ -1,0 +1,278 @@
+{%- comment -%}
+  Experience Circuit cart page. Uses Shopify's standard cart form:
+  - quantities post as updates[] (auto-submitted by the script below; "Update cart" button without JS)
+  - "Checkout" submits name="checkout"
+  - remove links use line_item.url_to_remove
+{%- endcomment -%}
+{%- liquid
+  assign continue_url = section.settings.continue_link | default: routes.all_products_collection_url
+-%}
+
+<section class="ec-section ec-cart" aria-labelledby="EcCartHeading-{{ section.id }}">
+  <div class="ec-container">
+    {%- if section.settings.show_breadcrumbs -%}
+      <nav class="ec-breadcrumbs ec-cart__breadcrumbs" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><a href="{{ routes.cart_url }}" aria-current="page">{{ section.settings.breadcrumb_label }}</a></li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <header class="ec-cart__header">
+      <div>
+        <h1 id="EcCartHeading-{{ section.id }}" class="ec-display ec-cart__heading">{{ section.settings.heading }}</h1>
+        {%- if section.settings.subheading != blank and cart.item_count > 0 -%}
+          <p class="ec-cart__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.continue_label != blank and cart.item_count > 0 -%}
+        <a class="ec-cart__continue-link" href="{{ continue_url }}">
+          {{ section.settings.continue_label }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </header>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="EcCartForm-{{ section.id }}" class="ec-cart__layout" novalidate>
+        <div class="ec-cart__main">
+          <table class="ec-cart__table">
+            <caption class="visually-hidden">{{ section.settings.heading }}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="ec-cart__col-product">Product</th>
+                <th scope="col" class="ec-cart__col-qty">Quantity</th>
+                <th scope="col" class="ec-cart__col-total">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for item in cart.items -%}
+                {%- liquid
+                  assign item_title = item.product.title | replace: ' | ', ' — '
+                  assign item_detail = blank
+                  unless item.product.has_only_default_variant
+                    assign item_detail = item.variant.title
+                  endunless
+                  if item_detail == blank and section.settings.show_product_type
+                    assign item_detail = item.product.type
+                  endif
+                -%}
+                <tr class="ec-cart__item">
+                  <td class="ec-cart__col-product">
+                    <div class="ec-cart__product">
+                      <a class="ec-cart__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                        {%- if item.image -%}
+                          {{ item.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '200px', alt: '' }}
+                        {%- else -%}
+                          {{ 'product-apparel-1' | placeholder_svg_tag }}
+                        {%- endif -%}
+                      </a>
+                      <div class="ec-cart__details">
+                        <h2 class="ec-cart__title"><a href="{{ item.url }}">{{ item_title }}</a></h2>
+                        {%- if item_detail != blank -%}
+                          <p class="ec-cart__detail">{{ item_detail }}</p>
+                        {%- endif -%}
+
+                        {%- for property in item.properties -%}
+                          {%- assign first_char = property.first | slice: 0 -%}
+                          {%- if property.last != blank and first_char != '_' -%}
+                            <p class="ec-cart__detail">{{ property.first }}: {{ property.last }}</p>
+                          {%- endif -%}
+                        {%- endfor -%}
+
+                        <p class="ec-cart__unit-price">
+                          {%- if item.original_price > item.final_price -%}
+                            <s>{{ item.original_price | money }}</s>
+                          {%- endif -%}
+                          {{ item.final_price | money }}
+                        </p>
+
+                        {%- for discount in item.line_level_discount_allocations -%}
+                          <p class="ec-cart__discount">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+                        {%- endfor -%}
+
+                        <a class="ec-cart__remove" href="{{ item.url_to_remove }}">
+                          Remove<span class="visually-hidden"> {{ item_title }}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td class="ec-cart__col-qty">
+                    <div class="ec-qty" data-ec-qty>
+                      <button type="button" class="ec-qty__btn" data-ec-qty-step="-1" aria-label="Decrease quantity for {{ item_title | escape }}">
+                        <span aria-hidden="true">&minus;</span>
+                      </button>
+                      <label class="visually-hidden" for="EcQty-{{ section.id }}-{{ forloop.index }}">Quantity for {{ item_title }}</label>
+                      <input
+                        class="ec-qty__input"
+                        type="number"
+                        id="EcQty-{{ section.id }}-{{ forloop.index }}"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        {% if item.variant.quantity_rule.max %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+                        inputmode="numeric"
+                      >
+                      <button type="button" class="ec-qty__btn" data-ec-qty-step="1" aria-label="Increase quantity for {{ item_title | escape }}">
+                        <span aria-hidden="true">+</span>
+                      </button>
+                    </div>
+                  </td>
+
+                  <td class="ec-cart__col-total">
+                    <span class="ec-cart__line-total">{{ item.final_line_price | money }}</span>
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+
+          <div class="ec-cart__actions">
+            {%- if section.settings.continue_button_label != blank -%}
+              <a class="ec-btn ec-btn--outline-dark" href="{{ continue_url }}">{{ section.settings.continue_button_label }}</a>
+            {%- endif -%}
+            <noscript>
+              <button type="submit" name="update" class="ec-btn ec-btn--outline-dark">Update cart</button>
+            </noscript>
+          </div>
+        </div>
+
+        <aside class="ec-cart__summary" aria-labelledby="EcSummaryHeading-{{ section.id }}">
+          <h2 id="EcSummaryHeading-{{ section.id }}" class="ec-display ec-cart__summary-heading">
+            {{- section.settings.summary_heading -}}
+          </h2>
+
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="ec-cart__summary-row ec-cart__summary-row--discount">
+              <span>{{ discount.title }}</span>
+              <span>−{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+
+          <div class="ec-cart__summary-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          {%- if section.settings.tax_note != blank -%}
+            <p class="ec-cart__tax-note">{{ section.settings.tax_note }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.show_note -%}
+            <div class="ec-cart__note">
+              <label for="EcCartNote-{{ section.id }}">{{ section.settings.note_label }}</label>
+              <textarea id="EcCartNote-{{ section.id }}" name="note" rows="3">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <button type="submit" name="checkout" class="ec-btn ec-btn--primary ec-cart__checkout">
+            {{- section.settings.checkout_label -}}
+          </button>
+
+          {%- if section.settings.secure_text != blank -%}
+            <p class="ec-cart__secure">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6.5H4A1.5 1.5 0 0 0 2.5 8v5.5A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 12 6.5h-.5V4.5A3.5 3.5 0 0 0 8 1Zm-2 5.5v-2a2 2 0 1 1 4 0v2H6Z"/></svg>
+              {{ section.settings.secure_text }}
+            </p>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="ec-cart__empty">
+        <p>{{ section.settings.empty_text }}</p>
+        <a class="ec-btn ec-btn--primary" href="{{ section.settings.empty_link | default: continue_url }}">
+          {{- section.settings.empty_button_label -}}
+        </a>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.help_text != blank -%}
+      <div class="ec-cart__help">
+        <p class="ec-cart__help-text">{{ section.settings.help_text }}</p>
+        {%- if section.settings.help_link_label != blank -%}
+          <a class="ec-cart__help-link" href="{{ section.settings.help_link | default: '/pages/contact' }}">
+            {{ section.settings.help_link_label }} <span aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const form = document.getElementById('EcCartForm-{{ section.id }}');
+    if (!form) return;
+
+    let timer;
+    const submitSoon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        form.classList.add('is-updating');
+        // Plain POST to /cart updates quantities and reloads the page
+        const update = document.createElement('input');
+        update.type = 'hidden';
+        update.name = 'update';
+        update.value = '1';
+        form.appendChild(update);
+        form.submit();
+      }, 450);
+    };
+
+    form.querySelectorAll('[data-ec-qty]').forEach((wrapper) => {
+      const input = wrapper.querySelector('input');
+      wrapper.querySelectorAll('[data-ec-qty-step]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const max = input.max ? Number(input.max) : Infinity;
+          const next = Math.min(max, Math.max(0, Number(input.value || 0) + Number(button.dataset.ecQtyStep)));
+          if (next === Number(input.value)) return;
+          input.value = next;
+          submitSoon();
+        });
+      });
+      input.addEventListener('change', submitSoon);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EC Cart",
+  "tag": "div",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "breadcrumb_label", "label": "Breadcrumb label", "default": "Cart" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your cart" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Review your membership before checkout." },
+    { "type": "header", "content": "Continue browsing" },
+    { "type": "text", "id": "continue_label", "label": "Top link label", "info": "Leave blank to hide.", "default": "Continue browsing" },
+    { "type": "text", "id": "continue_button_label", "label": "Button label", "info": "Leave blank to hide.", "default": "Continue browsing" },
+    { "type": "url", "id": "continue_link", "label": "Link", "info": "Defaults to all products." },
+    { "type": "header", "content": "Line items" },
+    {
+      "type": "checkbox",
+      "id": "show_product_type",
+      "label": "Show product type under title",
+      "info": "e.g. \"Digital membership\". Set the type on each product. Variant names show instead when a product has variants.",
+      "default": true
+    },
+    { "type": "header", "content": "Order summary" },
+    { "type": "text", "id": "summary_heading", "label": "Heading", "default": "Order summary" },
+    { "type": "text", "id": "tax_note", "label": "Tax note", "default": "Taxes calculated at checkout." },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": false },
+    { "type": "text", "id": "note_label", "label": "Order note label", "default": "Order note" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button label", "default": "Checkout" },
+    { "type": "text", "id": "secure_text", "label": "Secure checkout text", "default": "Secure checkout" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Your cart is empty." },
+    { "type": "text", "id": "empty_button_label", "label": "Button label", "default": "Explore memberships" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
+    { "type": "header", "content": "Help bar" },
+    { "type": "text", "id": "help_text", "label": "Text", "info": "Leave blank to hide.", "default": "Questions about your membership?" },
+    { "type": "text", "id": "help_link_label", "label": "Link label", "default": "Contact us" },
+    { "type": "url", "id": "help_link", "label": "Link", "info": "Defaults to /pages/contact." }
+  ]
+}
+{% endschema %}
