@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -5,36 +14,68 @@
       "blocks": {
         "details": {
           "type": "accordion",
-          "settings": { "heading": "Membership details", "content": "", "open": false }
+          "disabled": true,
+          "settings": {
+            "heading": "Membership details",
+            "content": "",
+            "page": "",
+            "open": false
+          }
         },
         "questions": {
           "type": "accordion",
           "settings": {
             "heading": "Questions about joining?",
             "content": "<p>Have a question about memberships? Reach out to the Experience Circuit team and we'll be happy to help.</p>",
+            "page": "",
             "open": false
           }
         }
       },
-      "block_order": ["details", "questions"],
+      "block_order": [
+        "details",
+        "questions"
+      ],
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
+        "collection": "",
         "eyebrow": "Experience Circuit Memberships",
-        "media_caption": "Membership artwork for illustration.",
+        "media_caption": "Membership pass is digital.",
         "benefits_heading": "Your membership includes",
+        "subtitle": "",
         "button_label": "Join [title]",
+        "tier_products": [],
+        "picker_label": "Choose your tier",
+        "events_link_label": "",
+        "events_anchor": "tier-events",
         "sold_out_label": "Sold out",
-        "compare_label": "Compare memberships",
+        "compare_label": "",
         "compare_anchor": "compare"
       }
     },
     "link_bar": {
       "type": "ec-link-bar",
       "blocks": {
-        "checkered_club": { "type": "link", "settings": { "label": "Checkered Club" } },
-        "winners_circle": { "type": "link", "settings": { "label": "Winner's Circle" } }
+        "checkered_club": {
+          "type": "link",
+          "settings": {
+            "label": "Checkered Club",
+            "link": ""
+          }
+        },
+        "winners_circle": {
+          "type": "link",
+          "settings": {
+            "label": "Winner's Circle",
+            "link": ""
+          }
+        }
       },
-      "block_order": ["checkered_club", "winners_circle"],
+      "block_order": [
+        "checkered_club",
+        "winners_circle"
+      ],
+      "disabled": true,
       "settings": {
         "heading": "Find your place in the circuit",
         "background_color": "#ffffff",
@@ -42,5 +83,8 @@
       }
     }
   },
-  "order": ["main", "link_bar"]
+  "order": [
+    "main",
+    "link_bar"
+  ]
 }

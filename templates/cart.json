@@ -9,6 +9,31 @@
  */
 {
   "sections": {
+    "ec_cart": {
+      "type": "ec-main-cart",
+      "settings": {
+        "show_breadcrumbs": true,
+        "breadcrumb_label": "Cart",
+        "heading": "Your cart",
+        "subheading": "Review your membership before checkout.",
+        "continue_label": "Continue browsing",
+        "continue_button_label": "Continue browsing",
+        "continue_link": "https://experiencecircuit.com",
+        "show_product_type": true,
+        "summary_heading": "Order summary",
+        "tax_note": "Taxes calculated at checkout.",
+        "show_note": false,
+        "note_label": "Order note",
+        "checkout_label": "Checkout",
+        "secure_text": "Secure checkout",
+        "empty_text": "Your cart is empty.",
+        "empty_button_label": "Explore memberships",
+        "empty_link": "https://experiencecircuit.com",
+        "help_text": "Questions about your membership?",
+        "help_link_label": "Contact us",
+        "help_link": "shopify://pages/contact"
+      }
+    },
     "cart-section": {
       "type": "main-cart",
       "blocks": {
@@ -65,14 +90,14 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "section_width": "page-width",
         "background_color": "{{ settings.color_palette.background }}",
         "text_color": "",
         "padding-block-start": 24,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "product_list_NNFgcy": {
       "type": "product-list",
@@ -252,6 +277,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "t:names.product_list",
       "settings": {
         "collection": "memberships",
@@ -271,29 +297,6 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 48,
         "padding-block-end": 48
-      },
-      "disabled": true
-    },
-    "ec_cart": {
-      "type": "ec-main-cart",
-      "settings": {
-        "show_breadcrumbs": true,
-        "breadcrumb_label": "Cart",
-        "heading": "Your cart",
-        "subheading": "Review your membership before checkout.",
-        "continue_label": "Continue browsing",
-        "continue_button_label": "Continue browsing",
-        "show_product_type": true,
-        "summary_heading": "Order summary",
-        "tax_note": "Taxes calculated at checkout.",
-        "show_note": false,
-        "note_label": "Order note",
-        "checkout_label": "Checkout",
-        "secure_text": "Secure checkout",
-        "empty_text": "Your cart is empty.",
-        "empty_button_label": "Explore memberships",
-        "help_text": "Questions about your membership?",
-        "help_link_label": "Contact us"
       }
     }
   },

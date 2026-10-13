@@ -1,10 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ec_hero": {
       "type": "ec-hero",
       "settings": {
-        "overlay_opacity": 75,
-        "min_height": 560,
+        "image": "shopify://shop_images/NASCAR_car_racing_on_track_2K_20261005103102.jpg",
+        "video": "shopify://files/videos/EC-Banner-Video-16x9.mp4",
+        "video_url": "",
+        "video_on_mobile": true,
+        "show_pause_button": true,
+        "overlay_opacity": 0,
+        "min_height": 600,
+        "show_breadcrumbs": false,
+        "eyebrow": "",
         "heading": "More than\na race.",
         "heading_accent": "A higher\ngear.",
         "text": "Exclusive access. Unforgettable experiences.\nA community built for what drives you.",
@@ -16,13 +32,59 @@
     "ec_partners": {
       "type": "ec-partners",
       "blocks": {
-        "partner_garage66": { "type": "partner", "settings": { "name": "Garage 66", "logo_width": 180 } },
-        "partner_alphaprime": { "type": "partner", "settings": { "name": "Alpha Prime Racing", "logo_width": 130 } },
-        "partner_thorsport": { "type": "partner", "settings": { "name": "ThorSport Racing", "logo_width": 150 } }
+        "partner_garage66": {
+          "type": "partner",
+          "settings": {
+            "name": "Garage 66",
+            "logo": "shopify://shop_images/Garage66.png",
+            "logo_width": 180,
+            "link": ""
+          }
+        },
+        "partner_alphaprime": {
+          "type": "partner",
+          "settings": {
+            "name": "Alpha Prime Racing",
+            "logo": "shopify://shop_images/Alpha_Prime.png",
+            "logo_width": 200,
+            "link": ""
+          }
+        },
+        "partner_thorsport": {
+          "type": "partner",
+          "settings": {
+            "name": "ThorSport Racing",
+            "logo": "shopify://shop_images/ThorSport.jpg",
+            "logo_width": 240,
+            "link": ""
+          }
+        }
       },
-      "block_order": ["partner_garage66", "partner_alphaprime", "partner_thorsport"],
+      "block_order": [
+        "partner_garage66",
+        "partner_alphaprime",
+        "partner_thorsport"
+      ],
+      "disabled": true,
       "settings": {
-        "eyebrow": "Proud partners",
+        "eyebrow": "The Experience Circuit",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0c"
+      }
+    },
+    "ec_checkered_club": {
+      "type": "ec-image-text",
+      "settings": {
+        "eyebrow": "Welcome To the Experience Circuit",
+        "heading": "The Race is Just The Beginning",
+        "subheading": "",
+        "lead": "One community. Multiple race weekends. More ways to experience the sport you love.",
+        "body": "<p>Experience Circuit brings fans closer to the teams, the people and the moments that make race weekends unforgettable.<br/><br/>From public experiences and member events to exclusive weekend access, merchandise and VIP moments, the Circuit is built to turn being a fan into something you can Experience firsthand.</p>",
+        "button_label": "Explore The Circuit",
+        "button_link": "#membership",
+        "image": "shopify://shop_images/EC-Full_Color_Black_BG.png",
+        "script_text": "",
+        "image_position": "right",
         "background_color": "#ffffff",
         "text_color": "#0b0b0c"
       }
@@ -33,79 +95,233 @@
         "tier_free": {
           "type": "tier",
           "settings": {
-            "title": "Free",
+            "title": "Insider",
             "icon": "ticket",
-            "features": "Sweepstakes entry\n(per NASCAR rules)\nInvited to public events",
+            "features": "Get connected, stay in the know. Your entry point to the Experience Circuit.\n\nIncludes:\n- Get connected to the Experience Circuit\n- Public Experience Circuit events\n- Member updates",
             "price": "$0",
-            "button_label": "Join free",
+            "button_label": "Become An Insider",
+            "button_link": "shopify://pages/insider-membership-sign-up",
             "featured": false
           }
         },
         "tier_standard": {
           "type": "tier",
           "settings": {
-            "title": "Standard",
+            "title": "Checkered Club",
             "icon": "people",
-            "features": "Wall recognition\nOne weekend of semi-private events\nDriver merch",
+            "features": "Your name. Your flag. Your circuit. Take your place inside the Experience Circuit.\n\nIncludes Insider benefits plus:\n- Checkered Flag recognition\n- Member merchandise\n- Weekend experiences\n- Access to the Checkered Club Community",
             "price": "$100",
-            "button_label": "Join standard",
+            "button_label": "Join The Checkered Club",
+            "button_link": "shopify://products/checkered-club",
             "featured": false
           }
         },
         "tier_premium": {
           "type": "tier",
           "settings": {
-            "title": "Premium",
+            "title": "Checkered Club Premium",
             "icon": "jacket",
-            "features": "All Standard benefits\nPlus a club jacket",
+            "features": "Take your experience further. Everything that comes with Checkered Club, with an elevated experience.\n\nIncludes:\n-All Checkered Club benefits\n-Premium merchandise\n-Enhanced weekend experiences\n-Additional member opportunities\n-Exclusive Checked Club member events",
             "price": "$250",
-            "button_label": "Join premium",
+            "button_label": "Go premium",
+            "button_link": "shopify://products/checkered-club-premium",
             "featured": false
           }
         },
         "tier_thorsport": {
           "type": "tier",
           "settings": {
-            "title": "Founders Club\nThorSport",
+            "title": "Winner's Circle",
             "icon": "flag",
-            "features": "One weekend of exclusive private events\nOpportunity to sign the Experience Car\nInvited to all semi-private events all season",
-            "price": "$500",
-            "button_label": "Join ThorSport",
+            "features": "Where the circuit gets personal. The highest level of Experience Circuit membership, designed for members who want to experience race weekend from a different perspective.\n\nIncludes Premium benefits plus:\n-Experience Circuit Car Recognition\n-VIP weekend experiences\n-Exclusive Winners Circle moments\n-Exclusive closing experience",
+            "price": "$500-$1000",
+            "button_label": "Join Winner's circle",
+            "button_link": "shopify://products/winners-circle",
             "featured": true
           }
         },
         "tier_garage66": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "title": "Founders Club\nGarage 66",
             "icon": "flag",
             "features": "One weekend of exclusive private events\nOpportunity to sign the Experience Car\nInvited to all semi-private events all season",
             "price": "$1,000",
             "button_label": "Join Garage 66",
+            "button_link": "shopify://products/founders-club-garage-66",
             "featured": true
           }
         }
       },
-      "block_order": ["tier_free", "tier_standard", "tier_premium", "tier_thorsport", "tier_garage66"],
+      "block_order": [
+        "tier_free",
+        "tier_standard",
+        "tier_premium",
+        "tier_thorsport",
+        "tier_garage66"
+      ],
       "settings": {
         "eyebrow": "Circuit Club Membership",
-        "heading": "Five ways to",
+        "heading": "Four ways to",
         "heading_accent": "go further",
         "subtext": "Different levels. A deeper connection. Find the membership that's right for you.",
         "background_opacity": 35,
         "show_flag": true
       }
     },
-    "ec_checkered_club": {
+    "ec_compare_table_z8iLVt": {
+      "type": "ec-compare-table",
+      "blocks": {
+        "row_DURNqx": {
+          "type": "row",
+          "settings": {
+            "benefit": "Join the Experience Circuit Community",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_DExXbi": {
+          "type": "row",
+          "settings": {
+            "benefit": "Public Experience Circuit Events",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": "yes"
+          }
+        },
+        "row_f89Lp6": {
+          "type": "row",
+          "settings": {
+            "benefit": "Member Events",
+            "value_1": "",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_PmbPEF": {
+          "type": "row",
+          "settings": {
+            "benefit": "Checkered Flag Recognition",
+            "value_1": "",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_dRmbwa": {
+          "type": "row",
+          "settings": {
+            "benefit": "Member Merchandise",
+            "value_1": "",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_PCVjXq": {
+          "type": "row",
+          "settings": {
+            "benefit": "Exclusive Merchandise",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "yes",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_CA3eRp": {
+          "type": "row",
+          "settings": {
+            "benefit": "Experience Car Recognition",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_Ek8x8r": {
+          "type": "row",
+          "settings": {
+            "benefit": "VIP Team Experiences",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        },
+        "row_pgHnf7": {
+          "type": "row",
+          "settings": {
+            "benefit": "Welcome Night Dinner Invite",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "",
+            "value_4": "yes",
+            "value_5": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_DURNqx",
+        "row_DExXbi",
+        "row_f89Lp6",
+        "row_PmbPEF",
+        "row_dRmbwa",
+        "row_PCVjXq",
+        "row_CA3eRp",
+        "row_Ek8x8r",
+        "row_pgHnf7"
+      ],
+      "name": "EC Comparison table",
+      "settings": {
+        "heading": "Your membership.",
+        "heading_accent": "At a glance.",
+        "subtext": "Compare what's included with each Experience Circuit membership.",
+        "benefit_label": "Benefit",
+        "footnote": "Review each membership for full details.",
+        "anchor_id": "compare",
+        "show_flag": false,
+        "plan_1_name": "Insider",
+        "plan_1_price": "Free",
+        "plan_1_highlight": false,
+        "plan_2_name": "Checkered Club",
+        "plan_2_price": "$100",
+        "plan_2_highlight": false,
+        "plan_3_name": "Checkered Club\nPremium",
+        "plan_3_price": "$250",
+        "plan_3_highlight": true,
+        "plan_4_name": "Winners Circle",
+        "plan_4_price": "$500-$1000",
+        "plan_4_highlight": true,
+        "plan_5_name": "",
+        "plan_5_price": "",
+        "plan_5_highlight": false
+      }
+    },
+    "ec_image_text_BbbBAk": {
       "type": "ec-image-text",
       "settings": {
-        "eyebrow": "Circuit Club",
+        "eyebrow": "The RALLY  ON THE ROAD",
         "heading": "Checkered Club",
-        "subheading": "Your home team.\nEven when you're away.",
-        "lead": "The local fan community within Circuit Club.",
-        "body": "<p>Connect with fellow members beyond race weekend through local gatherings, watch parties and community experiences — bringing the energy of Experience Circuit closer to home.</p>",
+        "subheading": "",
+        "lead": "Your Local Fan Community",
+        "body": "<p>The Experience Circuit doesn’t stop when checkered flag falls.<br/><br/>Connect with fellow members beyond race weekend through local gatherings, watch parties and<br/>community experiences.<br/><br/>From race day to your hometown, Checkered Club keeps the community moving.</p>",
         "button_label": "Discover Checkered Club",
-        "script_text": "Same\nPassion.\nMore\nTogether.",
+        "button_link": "shopify://products/checkered-club",
+        "image": "shopify://shop_images/CC-Full_Color_Black_BG.png",
+        "script_text": "",
         "image_position": "right",
         "background_color": "#ffffff",
         "text_color": "#0b0b0c"
@@ -118,9 +334,17 @@
         "eyebrow": "Be part of something bigger",
         "text": "Join a growing community of fans, get exclusive access and make memories that go beyond race day.",
         "button_label": "Join the Circuit",
-        "button_link": "#membership"
+        "button_link": "shopify://pages/insider-membership-sign-up"
       }
     }
   },
-  "order": ["ec_hero", "ec_partners", "ec_membership", "ec_checkered_club", "ec_cta"]
+  "order": [
+    "ec_hero",
+    "ec_partners",
+    "ec_checkered_club",
+    "ec_membership",
+    "ec_compare_table_z8iLVt",
+    "ec_image_text_BbbBAk",
+    "ec_cta"
+  ]
 }

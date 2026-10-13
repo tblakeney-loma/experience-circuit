@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -8,6 +17,7 @@
           "settings": {
             "heading": "Questions about joining?",
             "content": "<p>Have a question about Winner’s Circle tiers or race weekends? Reach out to the Experience Circuit team and we’ll be happy to help.</p>",
+            "page": "",
             "open": false
           }
         }
@@ -16,17 +26,23 @@
         "questions"
       ],
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
+        "collection": "",
         "eyebrow": "Experience Circuit Memberships",
-        "subtitle": "Choose your tier. Explore the race weekends.",
         "media_caption": "Membership pass is digital.",
         "benefits_heading": "",
+        "subtitle": "Choose your tier. Explore the race weekends.",
         "button_label": "Join [title]",
+        "tier_products": [
+          "winners-circle",
+          "winners-circle-premium",
+          "winners-circle-crown-jewel"
+        ],
         "picker_label": "Choose your tier",
         "events_link_label": "Explore [tier] events",
         "events_anchor": "tier-events",
         "sold_out_label": "Sold out",
-        "compare_label": "Compare memberships",
+        "compare_label": "",
         "compare_anchor": "compare"
       }
     },
@@ -63,6 +79,18 @@
             "track": "Streets of St. Petersburg",
             "team": "ThorSport",
             "series": "Craftsman Truck Series",
+            "tier": "Standard"
+          }
+        },
+        "event_qQhJHH": {
+          "type": "event",
+          "disabled": true,
+          "settings": {
+            "date": "Feb 27",
+            "race": "Race name",
+            "track": "",
+            "team": "",
+            "series": "",
             "tier": "Standard"
           }
         },
@@ -141,6 +169,17 @@
             "team": "Alpha Prime",
             "series": "O’Reilly Series",
             "tier": "Premium"
+          }
+        },
+        "event_yeMnbU": {
+          "type": "event",
+          "settings": {
+            "date": "Feb 27",
+            "race": "Race name",
+            "track": "",
+            "team": "",
+            "series": "",
+            "tier": "Standard"
           }
         },
         "event_11": {
@@ -247,6 +286,7 @@
         "event_01",
         "event_02",
         "event_03",
+        "event_qQhJHH",
         "event_04",
         "event_05",
         "event_06",
@@ -254,6 +294,7 @@
         "event_08",
         "event_09",
         "event_10",
+        "event_yeMnbU",
         "event_11",
         "event_12",
         "event_13",

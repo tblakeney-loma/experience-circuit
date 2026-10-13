@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -5,23 +14,50 @@
       "settings": {
         "overlay_opacity": 75,
         "min_height": 380,
-        "show_breadcrumbs": true,
-        "eyebrow": "Experience Club",
+        "show_breadcrumbs": false,
+        "eyebrow": "",
         "heading": "Find your",
         "heading_accent": "higher gear.",
         "text": "Choose your membership. Get closer to the teams,\nthe racing, and the moments that matter.",
         "button_label": "",
+        "button_link": "",
         "tagline": ""
       }
     },
     "partners": {
       "type": "ec-partners",
       "blocks": {
-        "partner_garage66": { "type": "partner", "settings": { "name": "Garage 66", "logo_width": 180 } },
-        "partner_alphaprime": { "type": "partner", "settings": { "name": "Alpha Prime Racing", "logo_width": 130 } },
-        "partner_thorsport": { "type": "partner", "settings": { "name": "ThorSport Racing", "logo_width": 150 } }
+        "partner_garage66": {
+          "type": "partner",
+          "settings": {
+            "name": "Garage 66",
+            "logo_width": 180,
+            "link": ""
+          }
+        },
+        "partner_alphaprime": {
+          "type": "partner",
+          "settings": {
+            "name": "Alpha Prime Racing",
+            "logo_width": 130,
+            "link": ""
+          }
+        },
+        "partner_thorsport": {
+          "type": "partner",
+          "settings": {
+            "name": "ThorSport Racing",
+            "logo_width": 150,
+            "link": ""
+          }
+        }
       },
-      "block_order": ["partner_garage66", "partner_alphaprime", "partner_thorsport"],
+      "block_order": [
+        "partner_garage66",
+        "partner_alphaprime",
+        "partner_thorsport"
+      ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Three teams. One circuit.",
         "background_color": "#ffffff",
@@ -32,7 +68,7 @@
       "type": "ec-membership-grid",
       "settings": {
         "heading": "Choose your membership",
-        "subheading": "Compare four ways to join the circuit.",
+        "subheading": "More ways to join the circuit.",
         "show_count": true,
         "show_sort": true,
         "products_per_page": 12,
@@ -45,14 +81,82 @@
     "compare": {
       "type": "ec-compare-table",
       "blocks": {
-        "row_wall": { "type": "row", "settings": { "benefit": "Wall recognition", "value_1": "yes", "value_2": "yes", "value_3": "", "value_4": "" } },
-        "row_merch": { "type": "row", "settings": { "benefit": "Driver merch", "value_1": "yes", "value_2": "yes", "value_3": "", "value_4": "" } },
-        "row_jacket": { "type": "row", "settings": { "benefit": "Club jacket", "value_1": "", "value_2": "yes", "value_3": "", "value_4": "" } },
-        "row_semi": { "type": "row", "settings": { "benefit": "Semi-private events", "value_1": "One weekend", "value_2": "One weekend", "value_3": "All season", "value_4": "All season" } },
-        "row_private": { "type": "row", "settings": { "benefit": "Private events", "value_1": "", "value_2": "", "value_3": "One weekend", "value_4": "One weekend" } },
-        "row_car": { "type": "row", "settings": { "benefit": "Sign the Experience Car", "value_1": "", "value_2": "", "value_3": "Opportunity", "value_4": "Opportunity" } }
+        "row_wall": {
+          "type": "row",
+          "settings": {
+            "benefit": "Wall recognition",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "",
+            "value_4": "",
+            "value_5": ""
+          }
+        },
+        "row_merch": {
+          "type": "row",
+          "settings": {
+            "benefit": "Driver merch",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "",
+            "value_4": "",
+            "value_5": ""
+          }
+        },
+        "row_jacket": {
+          "type": "row",
+          "settings": {
+            "benefit": "Club jacket",
+            "value_1": "",
+            "value_2": "yes",
+            "value_3": "",
+            "value_4": "",
+            "value_5": ""
+          }
+        },
+        "row_semi": {
+          "type": "row",
+          "settings": {
+            "benefit": "Semi-private events",
+            "value_1": "One weekend",
+            "value_2": "One weekend",
+            "value_3": "All season",
+            "value_4": "All season",
+            "value_5": ""
+          }
+        },
+        "row_private": {
+          "type": "row",
+          "settings": {
+            "benefit": "Private events",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "One weekend",
+            "value_4": "One weekend",
+            "value_5": ""
+          }
+        },
+        "row_car": {
+          "type": "row",
+          "settings": {
+            "benefit": "Sign the Experience Car",
+            "value_1": "",
+            "value_2": "",
+            "value_3": "Opportunity",
+            "value_4": "Opportunity",
+            "value_5": ""
+          }
+        }
       },
-      "block_order": ["row_wall", "row_merch", "row_jacket", "row_semi", "row_private", "row_car"],
+      "block_order": [
+        "row_wall",
+        "row_merch",
+        "row_jacket",
+        "row_semi",
+        "row_private",
+        "row_car"
+      ],
+      "disabled": true,
       "settings": {
         "heading": "Your membership.",
         "heading_accent": "At a glance.",
@@ -80,6 +184,7 @@
     },
     "sweepstakes": {
       "type": "ec-sweepstakes",
+      "disabled": true,
       "settings": {
         "eyebrow": "Free sweepstakes",
         "heading": "Start with a",
@@ -88,11 +193,18 @@
         "button_label": "Enter free",
         "consent_text": "I agree to the sweepstakes rules.",
         "rules_label": "View official rules.",
+        "rules_link": "",
         "fine_print": "No purchase necessary. See official rules.",
         "success_message": "You're entered! Watch your inbox for sweepstakes updates.",
         "customer_tags": "sweepstakes"
       }
     }
   },
-  "order": ["hero", "partners", "grid", "compare", "sweepstakes"]
+  "order": [
+    "hero",
+    "partners",
+    "grid",
+    "compare",
+    "sweepstakes"
+  ]
 }
