@@ -276,8 +276,14 @@
     align-items: flex-start;
   }
 
+  /* Phones: a lighter left-side shade with its own setting, so the video stays visible */
   .ec-hero__overlay {
-    background: linear-gradient(0deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / var(--ec-overlay, 0.75)) 100%);
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / var(--ec-overlay-mobile, 0.45)) 0%,
+      rgb(0 0 0 / calc(var(--ec-overlay-mobile, 0.45) * 0.55)) 45%,
+      rgb(0 0 0 / 0) 85%
+    );
   }
 
   .ec-hero__tagline {

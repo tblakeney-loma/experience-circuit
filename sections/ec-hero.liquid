@@ -1,6 +1,6 @@
 <section
   class="ec-section ec-hero"
-  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ec-hero-height: {{ section.settings.min_height }}px;"
+  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ec-overlay-mobile: {{ section.settings.overlay_opacity_mobile | default: 45 | divided_by: 100.0 }}; --ec-hero-height: {{ section.settings.min_height }}px;"
   aria-labelledby="EcHeroHeading-{{ section.id }}"
 >
   {%- if section.settings.image != blank -%}
@@ -215,6 +215,17 @@
       "step": 5,
       "unit": "%",
       "default": 75
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity_mobile",
+      "label": "Mobile left shade strength",
+      "info": "Darkens only the left side on phones so the text stands out and the video stays visible.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 45
     },
     {
       "type": "range",
