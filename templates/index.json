@@ -13,20 +13,26 @@
       "type": "ec-hero",
       "settings": {
         "image": "shopify://shop_images/NASCAR_car_racing_on_track_2K_20261005103102.jpg",
-        "video": "shopify://files/videos/EC-Banner-Video-16x9.mp4",
+        "video": "shopify://files/videos/P3072_ILLUMINATE_MOTORSPORTS_WEBPAGE_LOOP_v01i2_FINAL.webm",
         "video_url": "",
         "video_on_mobile": true,
         "show_pause_button": true,
-        "overlay_opacity": 0,
-        "min_height": 600,
+        "overlay_opacity": 100,
+        "min_height": 800,
         "show_breadcrumbs": false,
         "eyebrow": "",
+        "eyebrow_dash": false,
         "heading": "More than\na race.",
         "heading_accent": "A higher\ngear.",
         "text": "Exclusive access. Unforgettable experiences.\nA community built for what drives you.",
         "button_label": "Join the Circuit",
         "button_link": "#membership",
-        "tagline": "Fans.\nTeams.\nExperiences.\nAll together."
+        "button2_label": "",
+        "button2_link": "",
+        "tagline": "Fans.\nTeams.\nExperiences.\nAll together.",
+        "side_kicker": "",
+        "side_title": "",
+        "side_footer": ""
       }
     },
     "ec_partners": {
@@ -76,17 +82,25 @@
       "type": "ec-image-text",
       "settings": {
         "eyebrow": "Welcome To the Experience Circuit",
+        "eyebrow_dash": false,
         "heading": "The Race is Just The Beginning",
         "subheading": "",
-        "lead": "One community. Multiple race weekends. More ways to experience the sport you love.",
+        "subheading_large": false,
+        "lead": "One Community. Two Team Partners. 18 Race Weekends. We bring the race to you!",
         "body": "<p>Experience Circuit brings fans closer to the teams, the people and the moments that make race weekends unforgettable.<br/><br/>From public experiences and member events to exclusive weekend access, merchandise and VIP moments, the Circuit is built to turn being a fan into something you can Experience firsthand.</p>",
+        "note": "",
         "button_label": "Explore The Circuit",
         "button_link": "#membership",
+        "button_style": "outline-dark",
         "image": "shopify://shop_images/EC-Full_Color_Black_BG.png",
         "script_text": "",
         "image_position": "right",
+        "image_ratio": "wide",
+        "image_accent": false,
+        "spacing": "compact",
         "background_color": "#ffffff",
-        "text_color": "#0b0b0c"
+        "text_color": "#0b0b0c",
+        "anchor_id": ""
       }
     },
     "ec_membership": {
@@ -162,7 +176,7 @@
         "tier_garage66"
       ],
       "settings": {
-        "eyebrow": "Circuit Club Membership",
+        "eyebrow": "The Checkered Club Membership",
         "heading": "Four ways to",
         "heading_accent": "go further",
         "subtext": "Different levels. A deeper connection. Find the membership that's right for you.",
@@ -314,27 +328,41 @@
       "type": "ec-image-text",
       "settings": {
         "eyebrow": "The RALLY  ON THE ROAD",
+        "eyebrow_dash": false,
         "heading": "Checkered Club",
         "subheading": "",
+        "subheading_large": false,
         "lead": "Your Local Fan Community",
-        "body": "<p>The Experience Circuit doesn’t stop when checkered flag falls.<br/><br/>Connect with fellow members beyond race weekend through local gatherings, watch parties and<br/>community experiences.<br/><br/>From race day to your hometown, Checkered Club keeps the community moving.</p>",
+        "body": "<p>The Experience Circuit doesn’t stop when checkered flag falls.<br/><br/>Connect with fellow members beyond race weekend through local gatherings, watch parties and community experiences.<br/><br/>From race day to your hometown, Checkered Club keeps the community moving.</p>",
+        "note": "",
         "button_label": "Discover Checkered Club",
         "button_link": "shopify://products/checkered-club",
+        "button_style": "outline-dark",
         "image": "shopify://shop_images/CC-Full_Color_Black_BG.png",
         "script_text": "",
         "image_position": "right",
+        "image_ratio": "wide",
+        "image_accent": false,
+        "spacing": "compact",
         "background_color": "#ffffff",
-        "text_color": "#0b0b0c"
+        "text_color": "#0b0b0c",
+        "anchor_id": ""
       }
     },
     "ec_cta": {
       "type": "ec-cta-banner",
       "settings": {
+        "layout": "center",
+        "background_color": "",
         "overlay_opacity": 60,
         "eyebrow": "Be part of something bigger",
+        "eyebrow_dash": false,
+        "heading": "",
         "text": "Join a growing community of fans, get exclusive access and make memories that go beyond race day.",
         "button_label": "Join the Circuit",
-        "button_link": "shopify://pages/insider-membership-sign-up"
+        "button_link": "shopify://pages/insider-membership-sign-up",
+        "button_gap": 40,
+        "button_style": "primary"
       }
     }
   },

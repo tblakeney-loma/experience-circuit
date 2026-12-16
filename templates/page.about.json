@@ -12,18 +12,27 @@
     "hero": {
       "type": "ec-hero",
       "settings": {
+        "image": "shopify://shop_images/NASCAR_car_racing_on_track_2K_20261005103102.jpg",
+        "image_mobile": "shopify://shop_images/Motorsport_key_art_design_2K_20261005110016.jpg",
+        "video_url": "",
         "video_on_mobile": true,
         "show_pause_button": true,
-        "overlay_opacity": 75,
-        "min_height": 520,
+        "overlay_opacity": 55,
+        "min_height": 820,
         "show_breadcrumbs": false,
         "eyebrow": "About Experience Circuit",
+        "eyebrow_dash": false,
         "heading": "The race is just",
         "heading_accent": "the beginning.",
         "text": "The fans. The teams. The moments in between.\nExperience Circuit brings them together for a race weekend\nthat goes beyond the track.",
         "button_label": "Explore the experiences ↓",
         "button_link": "#experiences",
-        "tagline": ""
+        "button2_label": "",
+        "button2_link": "",
+        "tagline": "",
+        "side_kicker": "",
+        "side_title": "",
+        "side_footer": ""
       }
     },
     "ticker": {
@@ -54,28 +63,31 @@
         "burnout": {
           "type": "card",
           "settings": {
+            "number": "",
             "tag": "Bar / Party",
-            "title": "Burnout\nNights",
+            "title": "Burnout Nights",
             "text": "<p>Keep the weekend energy going with high-energy nights in the host city. Gather with fellow fans and celebrate the sport that brought you together.</p>",
-            "footer": "Open to the public · Member benefits"
+            "footer": "Open to the public · Checkered Club"
           }
         },
         "family": {
           "type": "card",
           "settings": {
+            "number": "",
             "tag": "Family / Kids",
-            "title": "Kids &\nFamily Day",
-            "text": "<p>Bring the whole crew for daytime, hands-on activities and all-ages fun. A chance for fans of every generation to share in the excitement of racing.</p>",
-            "footer": "Open to the public · Member benefits"
+            "title": "Fan Fest Day",
+            "text": "<p>Bring the whole crew for daytime, hands-on activities and all-ages fun. A chance for fans of every generation to share in the excitement of racing.</p><p></p>",
+            "footer": "Open to the public · Checkered Club"
           }
         },
         "dinner": {
           "type": "card",
           "settings": {
+            "number": "",
             "tag": "Private / Premium",
-            "title": "Winners Circle\nPartner Dinner",
-            "text": "<p>An intimate evening with drivers, teams and partners. A premium gathering that brings the people behind the sport into the race-weekend experience.</p>",
-            "footer": "Premium members & partners"
+            "title": "Winners Circle Partner Dinner",
+            "text": "<p>An intimate evening with drivers, teams and partners that brings the people behind the sport into the race-weekend experience.</p>",
+            "footer": "Winners Circle & Partners"
           }
         }
       },
@@ -100,41 +112,66 @@
       "type": "ec-image-text",
       "settings": {
         "eyebrow": "The Checkered Flag",
+        "eyebrow_dash": true,
         "heading": "A place for you.",
         "subheading": "A symbol for us all.",
+        "subheading_large": true,
         "lead": "",
-        "body": "<p>The checkered flag is an iconic part of racing. With Experience Circuit, it's also a way to recognize the fans who are part of our community.</p><p>Checkered Flag recognition is included with Checkered Club membership and above, giving members a place in the Experience Circuit story.</p>",
+        "body": "<p>The checkered flag is an iconic part of racing. With Experience Circuit, it's also a way to recognize the fans who are part of our community.</p><p>Checkered Flag recognition is included with Checkered Club membership and above, giving members a place in the Experience Circuit story.<br/>More details about the flag and member recognition will be unveiled as we get closer to 2027.</p>",
+        "note": "",
         "button_label": "Explore membership ↗",
         "button_link": "shopify://collections/memberships",
+        "button_style": "outline-dark",
+        "image": "shopify://shop_images/EC_Your_Name_Your_Flag_Your_Circuit.png",
         "script_text": "",
         "image_position": "left",
+        "image_ratio": "square",
+        "image_accent": false,
+        "spacing": "roomy",
         "background_color": "#f5f5f3",
-        "text_color": "#0b0b0c"
+        "text_color": "#0b0b0c",
+        "anchor_id": ""
       }
     },
     "checkered_club": {
       "type": "ec-image-text",
       "settings": {
         "eyebrow": "Keep the connection going",
+        "eyebrow_dash": false,
         "heading": "The Checkered Club.",
         "subheading": "Your fan community.",
+        "subheading_large": false,
         "lead": "",
         "body": "<p>Race weekend is where it begins. Checkered Club keeps the community moving through member experiences, local gatherings and opportunities to connect with fellow fans beyond the track.</p>",
+        "note": "",
         "button_label": "Find your membership ↗",
-        "button_link": "shopify://collections/memberships",
+        "button_link": "shopify://products/checkered-club",
+        "button_style": "outline-light",
+        "image": "shopify://shop_images/CC-Full_Color_Black_BG.png",
         "script_text": "",
         "image_position": "left",
+        "image_ratio": "wide",
+        "image_accent": false,
+        "spacing": "roomy",
         "background_color": "#0b0b0c",
-        "text_color": "#ffffff"
+        "text_color": "#ffffff",
+        "anchor_id": ""
       }
     },
     "insider_cta": {
       "type": "ec-cta-banner",
       "settings": {
+        "layout": "center",
+        "background_color": "",
         "overlay_opacity": 0,
         "eyebrow": "The road to 2027",
+        "eyebrow_dash": false,
+        "heading": "More moments. More to come.",
         "text": "We're just getting started. More cities, event details and member experiences will be unveiled in the coming weeks. Become an Insider to stay connected as the Circuit takes shape.",
-        "button_label": "Become an Insider ↗"
+        "button_label": "Become an Insider ↗",
+        "button_link": "shopify://pages/insider-membership-sign-up",
+        "button_gap": 40,
+        "button_style": "primary"
       }
     }
   },

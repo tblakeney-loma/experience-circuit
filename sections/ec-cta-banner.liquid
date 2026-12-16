@@ -4,7 +4,7 @@
 -%}
 <section
   class="ec-section ec-cta ec-cta--{{ layout }}"
-  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};{% if section.settings.background_color != blank %} background: {{ section.settings.background_color }}; --ec-dash-color: currentColor;{% endif %}"
+  style="--ec-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ec-cta-gap: {{ section.settings.button_gap | default: 40 }}px;{% if section.settings.background_color != blank %} background: {{ section.settings.background_color }}; --ec-dash-color: currentColor;{% endif %}"
 >
   {%- if section.settings.image != blank -%}
     <div class="ec-bg-media">
@@ -77,6 +77,16 @@
     },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the Circuit" },
     { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "range",
+      "id": "button_gap",
+      "label": "Space between text and button",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
     {
       "type": "select",
       "id": "button_style",
