@@ -41,8 +41,8 @@
   -%}
   {%- if has_video -%}
     {%- comment -%}
-      Rendered without autoplay; the script starts playback unless the visitor prefers reduced motion
-      (or is on mobile with "Play video on mobile" off). The image above stays visible until it plays.
+      Rendered without autoplay; the script starts playback for every visitor (the pause button is the
+      motion control), except on mobile with "Play video on mobile" off. The image stays visible until it plays.
     {%- endcomment -%}
     <div
       class="ec-bg-media ec-hero__video"
@@ -144,12 +144,13 @@
       if (!video) return;
 
       const toggle = root.querySelector('[data-ec-hero-video-toggle]');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isMobile = window.matchMedia('(max-width: 749px)').matches;
       const allowMobile = wrapper.dataset.mobile === 'true';
 
-      // Stay on the image for reduced motion, or on mobile when the video is turned off there
-      if (reducedMotion || (isMobile && !allowMobile)) return;
+      // Stay on the image on mobile when the video is turned off there
+      if (isMobile && !allowMobile) return;
+
+      let pausedByVisitor = false;
 
       const setState = (playing) => {
         wrapper.classList.toggle('is-playing', playing);
@@ -164,13 +165,32 @@
       video.addEventListener('playing', () => setState(true));
       video.addEventListener('pause', () => setState(false));
 
-      const play = video.play();
-      if (play) play.catch(() => setState(false));
+      const tryPlay = () => {
+        if (pausedByVisitor || !video.paused) return;
+        video.play()?.catch(() => setState(false));
+      };
+
+      tryPlay();
+      video.addEventListener('canplay', tryPlay, { once: true });
+
+      // Some browsers (e.g. iPhone Low Power Mode) block the first attempt: retry on the first interaction
+      const retryEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+      const retryOnce = () => {
+        retryEvents.forEach((type) => window.removeEventListener(type, retryOnce));
+        tryPlay();
+      };
+      retryEvents.forEach((type) => window.addEventListener(type, retryOnce, { passive: true }));
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') tryPlay();
+      });
 
       toggle?.addEventListener('click', () => {
         if (video.paused) {
+          pausedByVisitor = false;
           video.play().catch(() => {});
         } else {
+          pausedByVisitor = true;
           video.pause();
         }
       });
