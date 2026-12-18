@@ -204,18 +204,12 @@
   background: var(--ec-red);
 }
 
-/* Hero background video: hidden until it actually plays, so the image shows meanwhile */
+/* Hero background video: kept visible (poster shows until it plays); Safari may not autoplay hidden video */
 .ec-hero__video video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.ec-hero__video.is-playing video {
-  opacity: 1;
 }
 
 .ec-hero__video-toggle {
@@ -264,13 +258,12 @@
   display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ec-hero__video video {
-    transition: none;
-  }
-}
-
 @media (max-width: 749px) {
+  /* "Play video on mobile" off: show the background image on phones */
+  .ec-hero__video[data-mobile='false'] {
+    display: none;
+  }
+
   .ec-hero__inner {
     flex-direction: column;
     align-items: flex-start;

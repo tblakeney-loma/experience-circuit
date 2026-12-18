@@ -41,9 +41,17 @@
   -%}
   {%- if has_video -%}
     {%- comment -%}
-      Rendered without autoplay; the script starts playback for every visitor (the pause button is the
-      motion control), except on mobile with "Play video on mobile" off. The image stays visible until it plays.
+      Native autoplay (muted, inline) when the video plays everywhere; Safari honors the attribute more
+      reliably than a scripted play(). With "Play video on mobile" off, CSS hides it on phones and the
+      script starts it on larger screens. The video stays visible (its poster is the first frame), since
+      Safari may not autoplay a hidden video. The pause button is the motion control.
     {%- endcomment -%}
+    {%- liquid
+      assign autoplay = false
+      if section.settings.video_on_mobile
+        assign autoplay = true
+      endif
+    -%}
     <div
       class="ec-bg-media ec-hero__video"
       data-ec-hero-video
@@ -51,10 +59,11 @@
       aria-hidden="true"
     >
       {%- if video != blank -%}
-        {{ video | video_tag: muted: true, loop: true, playsinline: true, controls: false, preload: 'none', image_size: '1920x' }}
+        {{ video | video_tag: autoplay: autoplay, muted: true, loop: true, playsinline: true, controls: false, preload: 'none', image_size: '1920x' }}
       {%- else -%}
         <video
           src="{{ video_url | escape }}"
+          {% if autoplay %}autoplay{% endif %}
           muted
           loop
           playsinline
